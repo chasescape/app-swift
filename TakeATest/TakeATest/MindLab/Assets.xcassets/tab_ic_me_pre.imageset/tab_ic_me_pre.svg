@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tab_ic_heart_pre">
+<circle id="Ellipse 57" cx="18.0001" cy="18.1464" r="15" transform="rotate(-15 18.0001 18.1464)" fill="url(#paint0_linear_0_7)" stroke="white" stroke-width="2"/>
+<path id="Vector 76" d="M14.9916 24.2534C16.7003 24.8935 21.0596 25.2627 24.8265 21.6181" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+<rect id="Rectangle 279335800" x="11.2662" y="12.4258" width="2.5" height="6" rx="1.25" transform="rotate(-15 11.2662 12.4258)" fill="white"/>
+<path id="Union" d="M20.8809 10.0547C21.369 9.56661 22.1599 9.56632 22.648 10.0543C23.1362 10.5424 23.1367 11.3342 22.6487 11.8224L21.683 12.7878L23.1621 13.1841C23.8289 13.3629 24.2243 14.0489 24.0457 14.7157C23.8668 15.3822 23.1817 15.7775 22.5151 15.5989L19.1342 14.6931C19.042 14.6684 18.9553 14.6336 18.8743 14.5909C18.7033 14.5307 18.542 14.4337 18.4053 14.297C17.9173 13.8088 17.9178 13.0177 18.4059 12.5296L20.8809 10.0547Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_7" x1="18.0001" y1="4.14643" x2="18.0001" y2="32.1464" gradientUnits="userSpaceOnUse">
+<stop stop-color="#01AAFF"/>
+<stop offset="1" stop-color="#83D6FF"/>
+</linearGradient>
+</defs>
+</svg>

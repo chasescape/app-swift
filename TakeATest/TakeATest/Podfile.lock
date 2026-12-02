@@ -1,0 +1,71 @@
+PODS:
+  - Ads-CN/BUAdSDK (7.8.0.7)
+  - Ads-CN/CSJMediation-Only (7.8.0.7):
+    - Ads-CN/BUAdSDK
+  - Alamofire (5.12.2)
+  - BDASignalSDK (2.0.0)
+  - CryptoSwift (1.10.0)
+  - FCUUID (1.3.1):
+    - UICKeyChainStore (~> 2.1.0)
+  - GDTMobSDK (4.16.10)
+  - GMGdtAdapter (4.16.10.0):
+    - Ads-CN/CSJMediation-Only (>= 7.8.0.5)
+  - GTCommonSDK (3.2.7.0):
+    - ZXSDK
+  - GTSDK (3.1.2.0):
+    - GTCommonSDK (> 3.0.9.0)
+  - HandyJSON (5.0.2)
+  - Kingfisher (8.13.0)
+  - MZRSA_Swift (0.0.2)
+  - UICKeyChainStore (2.1.2)
+  - ZXSDK (3.3.3)
+
+DEPENDENCIES:
+  - Ads-CN/BUAdSDK (= 7.8.0.7)
+  - Alamofire
+  - BDASignalSDK
+  - CryptoSwift
+  - FCUUID
+  - GDTMobSDK (= 4.16.10.0)
+  - GMGdtAdapter (= 4.16.10.0)
+  - GTSDK
+  - HandyJSON
+  - Kingfisher
+  - MZRSA_Swift
+
+SPEC REPOS:
+  trunk:
+    - Ads-CN
+    - Alamofire
+    - BDASignalSDK
+    - CryptoSwift
+    - FCUUID
+    - GDTMobSDK
+    - GMGdtAdapter
+    - GTCommonSDK
+    - GTSDK
+    - HandyJSON
+    - Kingfisher
+    - MZRSA_Swift
+    - UICKeyChainStore
+    - ZXSDK
+
+SPEC CHECKSUMS:
+  Ads-CN: d31bbd0346a843999cdcb87f99be838a705b20b8
+  Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
+  BDASignalSDK: 63bd1fd37db572a9a02687147af71a7d59f0e209
+  CryptoSwift: e2e7776512f250e66205955da748e7a4e4abffe0
+  FCUUID: bb054fc90cd7cd99320f9f6ff8e130fe607fba05
+  GDTMobSDK: 7894f4b294cc086422482f4af4fcc544d7f79010
+  GMGdtAdapter: b72a176aa3c42f3b010f166ba0cfaa44e769c428
+  GTCommonSDK: d4ca7956556a2803f8c3edc167812c52009165e2
+  GTSDK: 766d59a91808ac58ea12c7285f22a3fa27793abc
+  HandyJSON: 9e4e236f5d2dbefad5155a77417bbea438201c03
+  Kingfisher: 260f690679115e70aac534e18cf1f3cd70814d5c
+  MZRSA_Swift: 4be512d30a7bb50fc0379de7a70b9540857aad94
+  UICKeyChainStore: 85db518bb1d294366d15ec9b92a416c4e670518f
+  ZXSDK: ae61fd6163428d62bf5b12e4c90ac9840d58ca54
+
+PODFILE CHECKSUM: 3b698ae62c12cdb089ddcac13c15b0f72b8dd7a2
+
+COCOAPODS: 1.16.2

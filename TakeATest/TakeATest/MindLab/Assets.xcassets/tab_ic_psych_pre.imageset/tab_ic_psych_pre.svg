@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="tab_ic_heart_pre" clip-path="url(#clip0_0_14)">
+<path id="Union" d="M16.5423 8.90458C19.1979 4.33619 25.0643 2.76441 29.6483 5.39283C34.2365 8.02399 35.8021 13.8667 33.1442 18.4394L25.9302 30.8516L25.929 30.8509C25.9195 30.8673 25.9113 30.8843 25.9019 30.9006C24.5274 33.2653 21.4914 34.0788 19.1187 32.7181L6.61611 25.5476C2.02796 22.9165 0.462694 17.0747 3.12054 12.5019C5.77615 7.93315 11.6423 6.36131 16.2266 8.9902C16.3369 9.05338 16.4782 9.01487 16.5423 8.90458Z" fill="url(#paint0_linear_0_14)" stroke="white" stroke-width="2"/>
+<path id="Vector 42" d="M13.5628 19.855L16.1486 19.1622L17.1218 15.8991L21.2087 20.8086L22.1819 17.5456L24.7676 16.8527" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_14" x1="15.9201" y1="7.21409" x2="22.6258" y2="32.2403" gradientUnits="userSpaceOnUse">
+<stop stop-color="#01AAFF"/>
+<stop offset="1" stop-color="#83D6FF"/>
+</linearGradient>
+<clipPath id="clip0_0_14">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>

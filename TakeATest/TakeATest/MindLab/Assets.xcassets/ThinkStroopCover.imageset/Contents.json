@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "ThinkStroopCover.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
