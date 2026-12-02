@@ -1,0 +1,5 @@
+framework module GDTActionSDK {
+  umbrella header "GDTAction.h"
+  export *
+  module * { export * }
+}
