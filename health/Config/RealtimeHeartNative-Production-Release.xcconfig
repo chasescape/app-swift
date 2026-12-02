@@ -1,0 +1,5 @@
+#include "../Pods/Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative.release.xcconfig"
+
+HG_ENVIRONMENT_NAME = production
+PRODUCT_BUNDLE_IDENTIFIER = com.enlist.test.deficie
+PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = enlisttestdeficie

@@ -1,0 +1,51 @@
+source 'https://cdn.cocoapods.org/'
+
+platform :ios, '15.0'
+
+project 'RealtimeHeartNative.xcodeproj',
+        'Debug' => :debug,
+        'Release' => :release,
+        'Release-Staging' => :release
+
+target 'RealtimeHeartNative' do
+  use_frameworks!
+  pod 'SnapKit', '~> 5.7'
+  pod 'BDASignalSDK', '1.0.6'
+
+  pod 'TimeRateBaseSDK', :path => './LocalLib/TimeRateBaseSDK'
+  pod 'AnuraHealthBridge', :path => './LocalLib/AnuraHealthBridge'
+  pod 'Starscream', '~> 4.0.8'
+
+  # 国内商业化（对齐桌面 TTRouSDK / TVControl 接入方式）
+  pod 'HelaGuadSDK', :path => './LocalLib/HelaGuadSDK'
+  pod 'Alamofire', '~> 5.9'
+  pod 'SwiftyJSON'
+  pod 'HandyJSON', '~> 5.0.2'
+  pod 'SVProgressHUD'
+  pod 'SwifterSwift'
+  pod 'FCUUID'
+  # CryptoSwift 已由 TimeRateBaseSDK / HelaGuadSDK 间接引入
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      config.build_settings['SWIFT_ENABLE_EXPLICIT_MODULES'] = 'NO'
+      # HandyJSON + 混淆 SDK：关闭 batch，减轻 Xcode 新版编译脆弱性（对齐 TVControl）
+      if %w[HandyJSON HelaGuadSDK SwiftyJSON SwifterSwift BDASignalSDK].include?(target.name)
+        config.build_settings['SWIFT_ENABLE_BATCH_MODE'] = 'NO'
+        config.build_settings['SWIFT_STRICT_CONCURRENCY'] = 'minimal'
+      end
+      if target.name == 'HandyJSON' && config.name != 'Debug'
+        config.build_settings['SWIFT_OPTIMIZATION_LEVEL'] = '-Onone'
+        config.build_settings['SWIFT_COMPILATION_MODE'] = 'singlefile'
+      end
+      # Release-Staging 与 Debug 对齐 TVControl：混淆 Vendor 用 -Onone
+      if target.name == 'HandyJSON' && config.name == 'Release-Staging'
+        config.build_settings['SWIFT_OPTIMIZATION_LEVEL'] = '-Onone'
+        config.build_settings['SWIFT_COMPILATION_MODE'] = 'singlefile'
+      end
+    end
+  end
+end

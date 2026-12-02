@@ -1,0 +1,773 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3621CC4648E96637CF978A42 /* Pods_RealtimeHeartNative.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF723202C7562AAD0D3C8B1F /* Pods_RealtimeHeartNative.framework */; };
+		A00000000000000000000011 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000001 /* AppDelegate.swift */; };
+		A00000000000000000000012 /* HealthModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000002 /* HealthModels.swift */; };
+		A00000000000000000000013 /* HealthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000003 /* HealthStore.swift */; };
+		A00000000000000000000014 /* PulseMeasurementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000004 /* PulseMeasurementService.swift */; };
+		A00000000000000000000015 /* SharedUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000005 /* SharedUI.swift */; };
+		A00000000000000000000016 /* RootTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000006 /* RootTabBarController.swift */; };
+		A00000000000000000000017 /* MeasurementViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000007 /* MeasurementViewController.swift */; };
+		A00000000000000000000018 /* VitalsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000008 /* VitalsViewController.swift */; };
+		A00000000000000000000019 /* ReminderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000009 /* ReminderViewController.swift */; };
+		A00000000000000000000020 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000A /* ProfileViewController.swift */; };
+		A00000000000000000000021 /* Images in Resources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000C /* Images */; };
+		A00000000000000000000022 /* HealthMetricBands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000E /* HealthMetricBands.swift */; };
+		A0000000000000000000002A /* AppNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001A /* AppNavigationController.swift */; };
+		A0000000000000000000002B /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B /* FloatingTabBar.swift */; };
+		B00000000000000000000001 /* StartupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* StartupStore.swift */; };
+		B00000000000000000000002 /* CalendarReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* CalendarReminderService.swift */; };
+		B00000000000000000000003 /* StartupViewControllers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* StartupViewControllers.swift */; };
+		B00000000000000000000004 /* PulseGuideViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000014 /* PulseGuideViewController.swift */; };
+		B00000000000000000000005 /* HealthRecordsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000015 /* HealthRecordsViewController.swift */; };
+		B00000000000000000000017 /* ButtonShineEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000016 /* ButtonShineEffect.swift */; };
+		B00000000000000000000018 /* HGLaunchPageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001A /* HGLaunchPageViewController.swift */; };
+		B00000000000000000000019 /* HGColdStartLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000001B /* HGColdStartLaunch.swift */; };
+		C00000000000000000000002 /* RelaxationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00000000000000000000001 /* RelaxationViewController.swift */; };
+		D00000000000000000000002 /* HealthHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00000000000000000000001 /* HealthHomeViewController.swift */; };
+		D00000000000000000000004 /* HealthAllHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00000000000000000000003 /* HealthAllHistoryViewController.swift */; };
+		D00000000000000000000007 /* HealthNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00000000000000000000006 /* HealthNavigationController.swift */; };
+		D00000000000000000000009 /* HealthGuideViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D00000000000000000000008 /* HealthGuideViewController.swift */; };
+		D00000000000000000000010 /* HealthMeasuringViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000001 /* HealthMeasuringViewController.swift */; };
+		D00000000000000000000011 /* HealthMeasuringSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000002 /* HealthMeasuringSession.swift */; };
+		D00000000000000000000012 /* HealthFaceCameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000003 /* HealthFaceCameraPreview.swift */; };
+		D00000000000000000000013 /* HealthAnuraConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000004 /* HealthAnuraConfig.swift */; };
+		D00000000000000000000014 /* HealthMeasuringStatusCarouselView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000005 /* HealthMeasuringStatusCarouselView.swift */; };
+		D00000000000000000000015 /* HealthAnuraMeasurementScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000006 /* HealthAnuraMeasurementScreen.swift */; };
+		D00000000000000000000016 /* HealthMeasureAnalyzingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000007 /* HealthMeasureAnalyzingViewController.swift */; };
+		D00000000000000000000017 /* HealthTOIPrincipleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000008 /* HealthTOIPrincipleViewController.swift */; };
+		D00000000000000000000018 /* HealthReportViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000009 /* HealthReportViewController.swift */; };
+		D00000000000000000000019 /* HealthGaugeNeedle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0000000000000000000000A /* HealthGaugeNeedle.swift */; };
+		D0000000000000000000001A /* HealthRatePromptViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0000000000000000000000B /* HealthRatePromptViewController.swift */; };
+		D0000000000000000000001B /* HGSaiboChatConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0000000000000000000000C /* HGSaiboChatConfig.swift */; };
+		D0000000000000000000001C /* HGSaiboFittedDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0000000000000000000000D /* HGSaiboFittedDataModels.swift */; };
+		D0000000000000000000001D /* HGSaiboChatService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0000000000000000000000E /* HGSaiboChatService.swift */; };
+		D0000000000000000000001E /* HGSaiboMeasurementReportResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0000000000000000000000F /* HGSaiboMeasurementReportResolver.swift */; };
+		D0000000000000000000001F /* HGSaiboPoolSaiboRefill.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000011 /* HGSaiboPoolSaiboRefill.swift */; };
+		D00000000000000000000020 /* HGHealthMeasurementConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000012 /* HGHealthMeasurementConfig.swift */; };
+		D00000000000000000000021 /* HealthMeasurementReportSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000013 /* HealthMeasurementReportSession.swift */; };
+		D00000000000000000000022 /* HGHealthMeasurementCloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000014 /* HGHealthMeasurementCloudService.swift */; };
+		D00000000000000000000023 /* HealthCameraPermissionAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000016 /* HealthCameraPermissionAlert.swift */; };
+		D00000000000000000000024 /* HealthNotificationPermissionAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000017 /* HealthNotificationPermissionAlert.swift */; };
+		D00000000000000000000050 /* HealthMeasuringHaptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000020 /* HealthMeasuringHaptics.swift */; };
+		E19A9938305C008800F5C27B /* white_noise.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E19A9937305C008800F5C27B /* white_noise.mp3 */; };
+		E19A993A305C008800F5C27B /* rain.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E19A9939305C008800F5C27B /* rain.mp3 */; };
+		E19A9940305CD3E200F5C27B /* AppLogo.png in Resources */ = {isa = PBXBuildFile; fileRef = E19A993F305CD3E200F5C27B /* AppLogo.png */; };
+		E19A9942305CD3E200F5C27B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E19A9941305CD3E200F5C27B /* Assets.xcassets */; };
+		E19A9B84305D1EC300F5C27B /* LaunchScreenV2.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E19A9B83305D1EC300F5C27B /* LaunchScreenV2.storyboard */; };
+		E20000000000000000000001 /* LaunchPageV2.png in Resources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000002 /* LaunchPageV2.png */; };
+		F00000000000000000000001 /* SubscriptionRetentionPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000011 /* SubscriptionRetentionPreferences.swift */; };
+		F00000000000000000000002 /* SubscriptionFlowPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000012 /* SubscriptionFlowPresenter.swift */; };
+		F00000000000000000000003 /* SubscriptionPaywallViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000013 /* SubscriptionPaywallViewController.swift */; };
+		F00000000000000000000004 /* SubscriptionRejectReasonViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000014 /* SubscriptionRejectReasonViewController.swift */; };
+		F00000000000000000000005 /* SubscriptionFeedbackReceivedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000015 /* SubscriptionFeedbackReceivedViewController.swift */; };
+		F00000000000000000000006 /* SubscriptionTrialOfferViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000016 /* SubscriptionTrialOfferViewController.swift */; };
+		F00000000000000000000007 /* SubscriptionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000017 /* SubscriptionViewController.swift */; };
+		F00000000000000000000008 /* SubscriptionAgreementSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000018 /* SubscriptionAgreementSheet.swift */; };
+		F00000000000000000000009 /* HGSubscriptionPageVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000019 /* HGSubscriptionPageVideoView.swift */; };
+		F10000000000000000000001 /* HGCommerceConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000011 /* HGCommerceConfig.swift */; };
+		F10000000000000000000002 /* HGHelaGuadDelegates.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000012 /* HGHelaGuadDelegates.swift */; };
+		F10000000000000000000003 /* HGCommerceSDK.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000013 /* HGCommerceSDK.swift */; };
+		F10000000000000000000004 /* HGLaunchCommerce.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000014 /* HGLaunchCommerce.swift */; };
+		F10000000000000000000005 /* HGRatingGuideConfigStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000015 /* HGRatingGuideConfigStore.swift */; };
+		F10000000000000000000006 /* HGProductStrategyCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000016 /* HGProductStrategyCatalog.swift */; };
+		F10000000000000000000007 /* HGSubscriptionCommerce.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000017 /* HGSubscriptionCommerce.swift */; };
+		F10000000000000000000008 /* HGStoreKitPriceCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000018 /* HGStoreKitPriceCache.swift */; };
+		F10000000000000000000009 /* HGMemberCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000019 /* HGMemberCenter.swift */; };
+		F1000000000000000000000A /* HGLaunchFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001A /* HGLaunchFlow.swift */; };
+		F1000000000000000000000B /* HGMembershipGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001B /* HGMembershipGate.swift */; };
+		F1000000000000000000000C /* HGCommerceDebugIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001C /* HGCommerceDebugIdentity.swift */; };
+		F1000000000000000000000D /* HGDebugPanelViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001D /* HGDebugPanelViewController.swift */; };
+		F1000000000000000000000E /* HGAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001E /* HGAnalytics.swift */; };
+		F1000000000000000000000F /* HGAnalyticsState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001F /* HGAnalyticsState.swift */; };
+		F20000000000000000000001 /* retention_feedback_received.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000011 /* retention_feedback_received.mp4 */; };
+		F30000000000000000000001 /* Fonts/AlibabaPuHuiTi-3-85-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000011 /* Fonts/AlibabaPuHuiTi-3-85-Bold.otf */; };
+		F30000000000000000000002 /* Fonts/AlibabaPuHuiTi-3-55-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = F30000000000000000000012 /* Fonts/AlibabaPuHuiTi-3-55-Regular.otf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2A31FB44C0A82A3AB0AC0DEA /* Pods-RealtimeHeartNative.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RealtimeHeartNative.debug.xcconfig"; path = "Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative.debug.xcconfig"; sourceTree = "<group>"; };
+		9F8CD74B2C6B4520D953C544 /* Pods-RealtimeHeartNative.release-staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RealtimeHeartNative.release-staging.xcconfig"; path = "Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative.release-staging.xcconfig"; sourceTree = "<group>"; };
+		A00000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A00000000000000000000002 /* HealthModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthModels.swift; sourceTree = "<group>"; };
+		A00000000000000000000003 /* HealthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthStore.swift; sourceTree = "<group>"; };
+		A00000000000000000000004 /* PulseMeasurementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseMeasurementService.swift; sourceTree = "<group>"; };
+		A00000000000000000000005 /* SharedUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedUI.swift; sourceTree = "<group>"; };
+		A00000000000000000000006 /* RootTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabBarController.swift; sourceTree = "<group>"; };
+		A00000000000000000000007 /* MeasurementViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasurementViewController.swift; sourceTree = "<group>"; };
+		A00000000000000000000008 /* VitalsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VitalsViewController.swift; sourceTree = "<group>"; };
+		A00000000000000000000009 /* ReminderViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderViewController.swift; sourceTree = "<group>"; };
+		A0000000000000000000000A /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		A0000000000000000000000B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A0000000000000000000000C /* Images */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Images; sourceTree = "<group>"; };
+		A0000000000000000000000D /* RealtimeHeartNative.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RealtimeHeartNative.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0000000000000000000000E /* HealthMetricBands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMetricBands.swift; sourceTree = "<group>"; };
+		A0000000000000000000001A /* AppNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationController.swift; sourceTree = "<group>"; };
+		A0000000000000000000001B /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTabBar.swift; sourceTree = "<group>"; };
+		AF723202C7562AAD0D3C8B1F /* Pods_RealtimeHeartNative.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RealtimeHeartNative.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF99D8E8A533F5DAA16AD4E0 /* Pods-RealtimeHeartNative.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RealtimeHeartNative.release.xcconfig"; path = "Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative.release.xcconfig"; sourceTree = "<group>"; };
+		B00000000000000000000011 /* StartupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupStore.swift; sourceTree = "<group>"; };
+		B00000000000000000000012 /* CalendarReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarReminderService.swift; sourceTree = "<group>"; };
+		B00000000000000000000013 /* StartupViewControllers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupViewControllers.swift; sourceTree = "<group>"; };
+		B00000000000000000000014 /* PulseGuideViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseGuideViewController.swift; sourceTree = "<group>"; };
+		B00000000000000000000015 /* HealthRecordsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRecordsViewController.swift; sourceTree = "<group>"; };
+		B00000000000000000000016 /* ButtonShineEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonShineEffect.swift; sourceTree = "<group>"; };
+		B0000000000000000000001A /* HGLaunchPageViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGLaunchPageViewController.swift; sourceTree = "<group>"; };
+		B0000000000000000000001B /* HGColdStartLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGColdStartLaunch.swift; sourceTree = "<group>"; };
+		B1HG00012FAF017800154001 /* RealtimeHeartNative-Staging-Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "RealtimeHeartNative-Staging-Debug.xcconfig"; sourceTree = "<group>"; };
+		B1HG00022FAF017800154002 /* RealtimeHeartNative-Staging-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "RealtimeHeartNative-Staging-Release.xcconfig"; sourceTree = "<group>"; };
+		B1HG00032FAF017800154003 /* RealtimeHeartNative-Production-Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "RealtimeHeartNative-Production-Release.xcconfig"; sourceTree = "<group>"; };
+		C00000000000000000000001 /* RelaxationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelaxationViewController.swift; sourceTree = "<group>"; };
+		D00000000000000000000001 /* HealthHomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthHomeViewController.swift; sourceTree = "<group>"; };
+		D00000000000000000000003 /* HealthAllHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAllHistoryViewController.swift; sourceTree = "<group>"; };
+		D00000000000000000000006 /* HealthNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthNavigationController.swift; sourceTree = "<group>"; };
+		D00000000000000000000008 /* HealthGuideViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthGuideViewController.swift; sourceTree = "<group>"; };
+		E00000000000000000000001 /* HealthMeasuringViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMeasuringViewController.swift; sourceTree = "<group>"; };
+		E00000000000000000000002 /* HealthMeasuringSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMeasuringSession.swift; sourceTree = "<group>"; };
+		E00000000000000000000003 /* HealthFaceCameraPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthFaceCameraPreview.swift; sourceTree = "<group>"; };
+		E00000000000000000000004 /* HealthAnuraConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAnuraConfig.swift; sourceTree = "<group>"; };
+		E00000000000000000000005 /* HealthMeasuringStatusCarouselView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMeasuringStatusCarouselView.swift; sourceTree = "<group>"; };
+		E00000000000000000000006 /* HealthAnuraMeasurementScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthAnuraMeasurementScreen.swift; sourceTree = "<group>"; };
+		E00000000000000000000007 /* HealthMeasureAnalyzingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMeasureAnalyzingViewController.swift; sourceTree = "<group>"; };
+		E00000000000000000000008 /* HealthTOIPrincipleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthTOIPrincipleViewController.swift; sourceTree = "<group>"; };
+		E00000000000000000000009 /* HealthReportViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthReportViewController.swift; sourceTree = "<group>"; };
+		E0000000000000000000000A /* HealthGaugeNeedle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthGaugeNeedle.swift; sourceTree = "<group>"; };
+		E0000000000000000000000B /* HealthRatePromptViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRatePromptViewController.swift; sourceTree = "<group>"; };
+		E0000000000000000000000C /* HGSaiboChatConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSaiboChatConfig.swift; sourceTree = "<group>"; };
+		E0000000000000000000000D /* HGSaiboFittedDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSaiboFittedDataModels.swift; sourceTree = "<group>"; };
+		E0000000000000000000000E /* HGSaiboChatService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSaiboChatService.swift; sourceTree = "<group>"; };
+		E0000000000000000000000F /* HGSaiboMeasurementReportResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSaiboMeasurementReportResolver.swift; sourceTree = "<group>"; };
+		E00000000000000000000011 /* HGSaiboPoolSaiboRefill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSaiboPoolSaiboRefill.swift; sourceTree = "<group>"; };
+		E00000000000000000000012 /* HGHealthMeasurementConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGHealthMeasurementConfig.swift; sourceTree = "<group>"; };
+		E00000000000000000000013 /* HealthMeasurementReportSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMeasurementReportSession.swift; sourceTree = "<group>"; };
+		E00000000000000000000014 /* HGHealthMeasurementCloudService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGHealthMeasurementCloudService.swift; sourceTree = "<group>"; };
+		E00000000000000000000016 /* HealthCameraPermissionAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthCameraPermissionAlert.swift; sourceTree = "<group>"; };
+		E00000000000000000000017 /* HealthNotificationPermissionAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthNotificationPermissionAlert.swift; sourceTree = "<group>"; };
+		E00000000000000000000020 /* HealthMeasuringHaptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMeasuringHaptics.swift; sourceTree = "<group>"; };
+		E19A9937305C008800F5C27B /* white_noise.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = white_noise.mp3; sourceTree = "<group>"; };
+		E19A9939305C008800F5C27B /* rain.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = rain.mp3; sourceTree = "<group>"; };
+		E19A993F305CD3E200F5C27B /* AppLogo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppLogo.png; sourceTree = "<group>"; };
+		E19A9941305CD3E200F5C27B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E19A9B83305D1EC300F5C27B /* LaunchScreenV2.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreenV2.storyboard; sourceTree = "<group>"; };
+		E20000000000000000000002 /* LaunchPageV2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LaunchPageV2.png; sourceTree = "<group>"; };
+		F00000000000000000000011 /* SubscriptionRetentionPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionRetentionPreferences.swift; sourceTree = "<group>"; };
+		F00000000000000000000012 /* SubscriptionFlowPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionFlowPresenter.swift; sourceTree = "<group>"; };
+		F00000000000000000000013 /* SubscriptionPaywallViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionPaywallViewController.swift; sourceTree = "<group>"; };
+		F00000000000000000000014 /* SubscriptionRejectReasonViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionRejectReasonViewController.swift; sourceTree = "<group>"; };
+		F00000000000000000000015 /* SubscriptionFeedbackReceivedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionFeedbackReceivedViewController.swift; sourceTree = "<group>"; };
+		F00000000000000000000016 /* SubscriptionTrialOfferViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionTrialOfferViewController.swift; sourceTree = "<group>"; };
+		F00000000000000000000017 /* SubscriptionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionViewController.swift; sourceTree = "<group>"; };
+		F00000000000000000000018 /* SubscriptionAgreementSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionAgreementSheet.swift; sourceTree = "<group>"; };
+		F00000000000000000000019 /* HGSubscriptionPageVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSubscriptionPageVideoView.swift; sourceTree = "<group>"; };
+		F10000000000000000000011 /* HGCommerceConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGCommerceConfig.swift; sourceTree = "<group>"; };
+		F10000000000000000000012 /* HGHelaGuadDelegates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGHelaGuadDelegates.swift; sourceTree = "<group>"; };
+		F10000000000000000000013 /* HGCommerceSDK.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGCommerceSDK.swift; sourceTree = "<group>"; };
+		F10000000000000000000014 /* HGLaunchCommerce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGLaunchCommerce.swift; sourceTree = "<group>"; };
+		F10000000000000000000015 /* HGRatingGuideConfigStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGRatingGuideConfigStore.swift; sourceTree = "<group>"; };
+		F10000000000000000000016 /* HGProductStrategyCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGProductStrategyCatalog.swift; sourceTree = "<group>"; };
+		F10000000000000000000017 /* HGSubscriptionCommerce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGSubscriptionCommerce.swift; sourceTree = "<group>"; };
+		F10000000000000000000018 /* HGStoreKitPriceCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGStoreKitPriceCache.swift; sourceTree = "<group>"; };
+		F10000000000000000000019 /* HGMemberCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGMemberCenter.swift; sourceTree = "<group>"; };
+		F1000000000000000000001A /* HGLaunchFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGLaunchFlow.swift; sourceTree = "<group>"; };
+		F1000000000000000000001B /* HGMembershipGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGMembershipGate.swift; sourceTree = "<group>"; };
+		F1000000000000000000001C /* HGCommerceDebugIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGCommerceDebugIdentity.swift; sourceTree = "<group>"; };
+		F1000000000000000000001D /* HGDebugPanelViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGDebugPanelViewController.swift; sourceTree = "<group>"; };
+		F1000000000000000000001E /* HGAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGAnalytics.swift; sourceTree = "<group>"; };
+		F1000000000000000000001F /* HGAnalyticsState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HGAnalyticsState.swift; sourceTree = "<group>"; };
+		F20000000000000000000011 /* retention_feedback_received.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = retention_feedback_received.mp4; sourceTree = "<group>"; };
+		F30000000000000000000011 /* Fonts/AlibabaPuHuiTi-3-85-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fonts/AlibabaPuHuiTi-3-85-Bold.otf"; sourceTree = "<group>"; };
+		F30000000000000000000012 /* Fonts/AlibabaPuHuiTi-3-55-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fonts/AlibabaPuHuiTi-3-55-Regular.otf"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000031 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3621CC4648E96637CF978A42 /* Pods_RealtimeHeartNative.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0839E5D48710114AB315211E /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				2A31FB44C0A82A3AB0AC0DEA /* Pods-RealtimeHeartNative.debug.xcconfig */,
+				AF99D8E8A533F5DAA16AD4E0 /* Pods-RealtimeHeartNative.release.xcconfig */,
+				9F8CD74B2C6B4520D953C544 /* Pods-RealtimeHeartNative.release-staging.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		35B87A19734ABAF2233E6592 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AF723202C7562AAD0D3C8B1F /* Pods_RealtimeHeartNative.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000041 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000042 /* RealtimeHeartNative */,
+				B1HG00042FAF017800154004 /* Config */,
+				A00000000000000000000043 /* Products */,
+				0839E5D48710114AB315211E /* Pods */,
+				35B87A19734ABAF2233E6592 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000042 /* RealtimeHeartNative */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000044 /* App */,
+				A00000000000000000000045 /* Models */,
+				A00000000000000000000046 /* Services */,
+				A00000000000000000000047 /* Features */,
+				A00000000000000000000048 /* Resources */,
+			);
+			path = RealtimeHeartNative;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000043 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A0000000000000000000000D /* RealtimeHeartNative.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000044 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000001 /* AppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000045 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000002 /* HealthModels.swift */,
+				A0000000000000000000000E /* HealthMetricBands.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000046 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000003 /* HealthStore.swift */,
+				A00000000000000000000004 /* PulseMeasurementService.swift */,
+				B00000000000000000000011 /* StartupStore.swift */,
+				B00000000000000000000012 /* CalendarReminderService.swift */,
+				E00000000000000000000010 /* HealthAnura */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000047 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000005 /* SharedUI.swift */,
+				A00000000000000000000006 /* RootTabBarController.swift */,
+				A0000000000000000000001A /* AppNavigationController.swift */,
+				A0000000000000000000001B /* FloatingTabBar.swift */,
+				A00000000000000000000007 /* MeasurementViewController.swift */,
+				A00000000000000000000008 /* VitalsViewController.swift */,
+				A00000000000000000000009 /* ReminderViewController.swift */,
+				E00000000000000000000017 /* HealthNotificationPermissionAlert.swift */,
+				A0000000000000000000000A /* ProfileViewController.swift */,
+				B00000000000000000000013 /* StartupViewControllers.swift */,
+				B0000000000000000000001A /* HGLaunchPageViewController.swift */,
+				B0000000000000000000001B /* HGColdStartLaunch.swift */,
+				B00000000000000000000016 /* ButtonShineEffect.swift */,
+				B00000000000000000000014 /* PulseGuideViewController.swift */,
+				B00000000000000000000015 /* HealthRecordsViewController.swift */,
+				C00000000000000000000001 /* RelaxationViewController.swift */,
+				D00000000000000000000001 /* HealthHomeViewController.swift */,
+				D00000000000000000000008 /* HealthGuideViewController.swift */,
+				D00000000000000000000005 /* Health */,
+				F00000000000000000000010 /* Subscription */,
+				F10000000000000000000010 /* Commerce */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000048 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E19A993F305CD3E200F5C27B /* AppLogo.png */,
+				E19A9941305CD3E200F5C27B /* Assets.xcassets */,
+				E19A9937305C008800F5C27B /* white_noise.mp3 */,
+				E19A9939305C008800F5C27B /* rain.mp3 */,
+				F20000000000000000000011 /* retention_feedback_received.mp4 */,
+				F30000000000000000000011 /* Fonts/AlibabaPuHuiTi-3-85-Bold.otf */,
+				F30000000000000000000012 /* Fonts/AlibabaPuHuiTi-3-55-Regular.otf */,
+				A0000000000000000000000B /* Info.plist */,
+				A0000000000000000000000C /* Images */,
+				E20000000000000000000002 /* LaunchPageV2.png */,
+				E19A9B83305D1EC300F5C27B /* LaunchScreenV2.storyboard */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B1HG00042FAF017800154004 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B1HG00012FAF017800154001 /* RealtimeHeartNative-Staging-Debug.xcconfig */,
+				B1HG00022FAF017800154002 /* RealtimeHeartNative-Staging-Release.xcconfig */,
+				B1HG00032FAF017800154003 /* RealtimeHeartNative-Production-Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000005 /* Health */ = {
+			isa = PBXGroup;
+			children = (
+				E00000000000000000000001 /* HealthMeasuringViewController.swift */,
+				E00000000000000000000002 /* HealthMeasuringSession.swift */,
+				E00000000000000000000020 /* HealthMeasuringHaptics.swift */,
+				E00000000000000000000005 /* HealthMeasuringStatusCarouselView.swift */,
+				E00000000000000000000006 /* HealthAnuraMeasurementScreen.swift */,
+				E00000000000000000000007 /* HealthMeasureAnalyzingViewController.swift */,
+				E00000000000000000000003 /* HealthFaceCameraPreview.swift */,
+				D00000000000000000000003 /* HealthAllHistoryViewController.swift */,
+				D00000000000000000000006 /* HealthNavigationController.swift */,
+				E00000000000000000000008 /* HealthTOIPrincipleViewController.swift */,
+				E00000000000000000000009 /* HealthReportViewController.swift */,
+				E0000000000000000000000A /* HealthGaugeNeedle.swift */,
+				E0000000000000000000000B /* HealthRatePromptViewController.swift */,
+				E00000000000000000000016 /* HealthCameraPermissionAlert.swift */,
+				E0000000000000000000000C /* HGSaiboChatConfig.swift */,
+				E0000000000000000000000D /* HGSaiboFittedDataModels.swift */,
+				E0000000000000000000000E /* HGSaiboChatService.swift */,
+				E0000000000000000000000F /* HGSaiboMeasurementReportResolver.swift */,
+				E00000000000000000000011 /* HGSaiboPoolSaiboRefill.swift */,
+				E00000000000000000000012 /* HGHealthMeasurementConfig.swift */,
+				E00000000000000000000013 /* HealthMeasurementReportSession.swift */,
+				E00000000000000000000014 /* HGHealthMeasurementCloudService.swift */,
+			);
+			path = Health;
+			sourceTree = "<group>";
+		};
+		E00000000000000000000010 /* HealthAnura */ = {
+			isa = PBXGroup;
+			children = (
+				E00000000000000000000004 /* HealthAnuraConfig.swift */,
+			);
+			path = HealthAnura;
+			sourceTree = "<group>";
+		};
+		F00000000000000000000010 /* Subscription */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000011 /* SubscriptionRetentionPreferences.swift */,
+				F00000000000000000000012 /* SubscriptionFlowPresenter.swift */,
+				F00000000000000000000013 /* SubscriptionPaywallViewController.swift */,
+				F00000000000000000000017 /* SubscriptionViewController.swift */,
+				F00000000000000000000014 /* SubscriptionRejectReasonViewController.swift */,
+				F00000000000000000000015 /* SubscriptionFeedbackReceivedViewController.swift */,
+				F00000000000000000000016 /* SubscriptionTrialOfferViewController.swift */,
+				F00000000000000000000018 /* SubscriptionAgreementSheet.swift */,
+				F00000000000000000000019 /* HGSubscriptionPageVideoView.swift */,
+			);
+			path = Subscription;
+			sourceTree = "<group>";
+		};
+		F10000000000000000000010 /* Commerce */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000011 /* HGCommerceConfig.swift */,
+				F10000000000000000000012 /* HGHelaGuadDelegates.swift */,
+				F10000000000000000000013 /* HGCommerceSDK.swift */,
+				F10000000000000000000014 /* HGLaunchCommerce.swift */,
+				F10000000000000000000015 /* HGRatingGuideConfigStore.swift */,
+				F10000000000000000000016 /* HGProductStrategyCatalog.swift */,
+				F10000000000000000000017 /* HGSubscriptionCommerce.swift */,
+				F10000000000000000000018 /* HGStoreKitPriceCache.swift */,
+				F10000000000000000000019 /* HGMemberCenter.swift */,
+				F1000000000000000000001A /* HGLaunchFlow.swift */,
+				F1000000000000000000001B /* HGMembershipGate.swift */,
+				F1000000000000000000001C /* HGCommerceDebugIdentity.swift */,
+				F1000000000000000000001D /* HGDebugPanelViewController.swift */,
+				F1000000000000000000001E /* HGAnalytics.swift */,
+				F1000000000000000000001F /* HGAnalyticsState.swift */,
+			);
+			path = Commerce;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000051 /* RealtimeHeartNative */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000061 /* Build configuration list for PBXNativeTarget "RealtimeHeartNative" */;
+			buildPhases = (
+				F771F634DEE429B46ED17B48 /* [CP] Check Pods Manifest.lock */,
+				A00000000000000000000030 /* Sources */,
+				A00000000000000000000031 /* Frameworks */,
+				A00000000000000000000032 /* Resources */,
+				649B76282DD6CBAB9536049C /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RealtimeHeartNative;
+			productName = RealtimeHeartNative;
+			productReference = A0000000000000000000000D /* RealtimeHeartNative.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000071 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A00000000000000000000051 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000062 /* Build configuration list for PBXProject "RealtimeHeartNative" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				zh_CN,
+			);
+			mainGroup = A00000000000000000000041;
+			productRefGroup = A00000000000000000000043 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000051 /* RealtimeHeartNative */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000032 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E19A9938305C008800F5C27B /* white_noise.mp3 in Resources */,
+				E19A993A305C008800F5C27B /* rain.mp3 in Resources */,
+				F20000000000000000000001 /* retention_feedback_received.mp4 in Resources */,
+				F30000000000000000000001 /* Fonts/AlibabaPuHuiTi-3-85-Bold.otf in Resources */,
+				F30000000000000000000002 /* Fonts/AlibabaPuHuiTi-3-55-Regular.otf in Resources */,
+				E19A9940305CD3E200F5C27B /* AppLogo.png in Resources */,
+				E19A9942305CD3E200F5C27B /* Assets.xcassets in Resources */,
+				E19A9B84305D1EC300F5C27B /* LaunchScreenV2.storyboard in Resources */,
+				E20000000000000000000001 /* LaunchPageV2.png in Resources */,
+				A00000000000000000000021 /* Images in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		649B76282DD6CBAB9536049C /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F771F634DEE429B46ED17B48 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-RealtimeHeartNative-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000030 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000011 /* AppDelegate.swift in Sources */,
+				A00000000000000000000012 /* HealthModels.swift in Sources */,
+				A00000000000000000000022 /* HealthMetricBands.swift in Sources */,
+				A00000000000000000000013 /* HealthStore.swift in Sources */,
+				A00000000000000000000014 /* PulseMeasurementService.swift in Sources */,
+				A00000000000000000000015 /* SharedUI.swift in Sources */,
+				A00000000000000000000016 /* RootTabBarController.swift in Sources */,
+				A0000000000000000000002A /* AppNavigationController.swift in Sources */,
+				A0000000000000000000002B /* FloatingTabBar.swift in Sources */,
+				A00000000000000000000017 /* MeasurementViewController.swift in Sources */,
+				A00000000000000000000018 /* VitalsViewController.swift in Sources */,
+				A00000000000000000000019 /* ReminderViewController.swift in Sources */,
+				A00000000000000000000020 /* ProfileViewController.swift in Sources */,
+				B00000000000000000000001 /* StartupStore.swift in Sources */,
+				B00000000000000000000002 /* CalendarReminderService.swift in Sources */,
+				B00000000000000000000003 /* StartupViewControllers.swift in Sources */,
+				B00000000000000000000018 /* HGLaunchPageViewController.swift in Sources */,
+				B00000000000000000000019 /* HGColdStartLaunch.swift in Sources */,
+				B00000000000000000000004 /* PulseGuideViewController.swift in Sources */,
+				B00000000000000000000017 /* ButtonShineEffect.swift in Sources */,
+				B00000000000000000000005 /* HealthRecordsViewController.swift in Sources */,
+				C00000000000000000000002 /* RelaxationViewController.swift in Sources */,
+				D00000000000000000000002 /* HealthHomeViewController.swift in Sources */,
+				D00000000000000000000004 /* HealthAllHistoryViewController.swift in Sources */,
+				D00000000000000000000007 /* HealthNavigationController.swift in Sources */,
+				D00000000000000000000009 /* HealthGuideViewController.swift in Sources */,
+				D00000000000000000000010 /* HealthMeasuringViewController.swift in Sources */,
+				D00000000000000000000011 /* HealthMeasuringSession.swift in Sources */,
+				D00000000000000000000050 /* HealthMeasuringHaptics.swift in Sources */,
+				D00000000000000000000012 /* HealthFaceCameraPreview.swift in Sources */,
+				D00000000000000000000013 /* HealthAnuraConfig.swift in Sources */,
+				D00000000000000000000014 /* HealthMeasuringStatusCarouselView.swift in Sources */,
+				D00000000000000000000015 /* HealthAnuraMeasurementScreen.swift in Sources */,
+				D00000000000000000000016 /* HealthMeasureAnalyzingViewController.swift in Sources */,
+				D00000000000000000000017 /* HealthTOIPrincipleViewController.swift in Sources */,
+				D00000000000000000000018 /* HealthReportViewController.swift in Sources */,
+				D00000000000000000000019 /* HealthGaugeNeedle.swift in Sources */,
+				D0000000000000000000001A /* HealthRatePromptViewController.swift in Sources */,
+				D00000000000000000000023 /* HealthCameraPermissionAlert.swift in Sources */,
+				D00000000000000000000024 /* HealthNotificationPermissionAlert.swift in Sources */,
+				D0000000000000000000001B /* HGSaiboChatConfig.swift in Sources */,
+				D0000000000000000000001C /* HGSaiboFittedDataModels.swift in Sources */,
+				D0000000000000000000001D /* HGSaiboChatService.swift in Sources */,
+				D0000000000000000000001E /* HGSaiboMeasurementReportResolver.swift in Sources */,
+				D0000000000000000000001F /* HGSaiboPoolSaiboRefill.swift in Sources */,
+				D00000000000000000000020 /* HGHealthMeasurementConfig.swift in Sources */,
+				D00000000000000000000021 /* HealthMeasurementReportSession.swift in Sources */,
+				D00000000000000000000022 /* HGHealthMeasurementCloudService.swift in Sources */,
+				F00000000000000000000001 /* SubscriptionRetentionPreferences.swift in Sources */,
+				F00000000000000000000002 /* SubscriptionFlowPresenter.swift in Sources */,
+				F00000000000000000000003 /* SubscriptionPaywallViewController.swift in Sources */,
+				F00000000000000000000007 /* SubscriptionViewController.swift in Sources */,
+				F00000000000000000000008 /* SubscriptionAgreementSheet.swift in Sources */,
+				F00000000000000000000004 /* SubscriptionRejectReasonViewController.swift in Sources */,
+				F00000000000000000000005 /* SubscriptionFeedbackReceivedViewController.swift in Sources */,
+				F00000000000000000000006 /* SubscriptionTrialOfferViewController.swift in Sources */,
+				F00000000000000000000009 /* HGSubscriptionPageVideoView.swift in Sources */,
+				F10000000000000000000001 /* HGCommerceConfig.swift in Sources */,
+				F10000000000000000000002 /* HGHelaGuadDelegates.swift in Sources */,
+				F10000000000000000000003 /* HGCommerceSDK.swift in Sources */,
+				F10000000000000000000004 /* HGLaunchCommerce.swift in Sources */,
+				F10000000000000000000005 /* HGRatingGuideConfigStore.swift in Sources */,
+				F10000000000000000000006 /* HGProductStrategyCatalog.swift in Sources */,
+				F10000000000000000000007 /* HGSubscriptionCommerce.swift in Sources */,
+				F10000000000000000000008 /* HGStoreKitPriceCache.swift in Sources */,
+				F10000000000000000000009 /* HGMemberCenter.swift in Sources */,
+				F1000000000000000000000A /* HGLaunchFlow.swift in Sources */,
+				F1000000000000000000000B /* HGMembershipGate.swift in Sources */,
+				F1000000000000000000000C /* HGCommerceDebugIdentity.swift in Sources */,
+				F1000000000000000000000D /* HGDebugPanelViewController.swift in Sources */,
+				F1000000000000000000000E /* HGAnalytics.swift in Sources */,
+				F1000000000000000000000F /* HGAnalyticsState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000081 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		A00000000000000000000082 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		A00000000000000000000083 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B1HG00012FAF017800154001 /* RealtimeHeartNative-Staging-Debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = Y45C25U4KC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealtimeHeartNative/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = health;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A00000000000000000000084 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B1HG00032FAF017800154003 /* RealtimeHeartNative-Production-Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = Y45C25U4KC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealtimeHeartNative/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enlist.nativeht;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = health;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A00000000000000000000085 /* Release-Staging */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+			};
+			name = "Release-Staging";
+		};
+		A00000000000000000000086 /* Release-Staging */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B1HG00022FAF017800154002 /* RealtimeHeartNative-Staging-Release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = Y45C25U4KC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RealtimeHeartNative/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.enlist.nativeht;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = health;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = "Release-Staging";
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000061 /* Build configuration list for PBXNativeTarget "RealtimeHeartNative" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000083 /* Debug */,
+				A00000000000000000000084 /* Release */,
+				A00000000000000000000086 /* Release-Staging */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000062 /* Build configuration list for PBXProject "RealtimeHeartNative" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000081 /* Debug */,
+				A00000000000000000000082 /* Release */,
+				A00000000000000000000085 /* Release-Staging */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000071 /* Project object */;
+}

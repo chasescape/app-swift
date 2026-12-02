@@ -1,0 +1,6 @@
+#include "../Pods/Target Support Files/Pods-RealtimeHeartNative/Pods-RealtimeHeartNative.release-staging.xcconfig"
+
+HG_ENVIRONMENT_NAME = staging
+PRODUCT_BUNDLE_IDENTIFIER = com.enlist.test.deficie
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) STAGING
+PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = enlisttestdeficie

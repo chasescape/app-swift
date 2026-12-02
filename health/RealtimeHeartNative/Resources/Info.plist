@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_CN</string>
+	<key>CFBundleDisplayName</key>
+	<string>健康追踪管家</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>RealtimeHeartNative</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>当您主动选择“同步到系统日历”时，用于创建脉率记录、血压、血糖或服药提醒。应用仅会写入您确认的提醒，不会读取、修改或删除您现有的日历内容。</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>当您主动选择“同步到系统日历”时，用于创建脉率记录、血压、血糖或服药提醒。应用仅会写入您确认的提醒，不会读取、修改或删除您现有的日历内容。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>健康追踪管家需要您的相机权限，用于面部检测和分析。摄像头画面仅在本机用于提取血流特征，原始视频不会上传或保存，我们仅上传加密后的特征数据以生成健康报告。</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>用于衡量订阅效果并优化您的使用体验。</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>AlibabaPuHuiTi-3-85-Bold.otf</string>
+		<string>AlibabaPuHuiTi-3-55-Regular.otf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreenV2</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
