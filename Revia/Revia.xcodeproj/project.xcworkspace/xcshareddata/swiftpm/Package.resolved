@@ -1,0 +1,42 @@
+{
+  "originHash" : "9b62468343b8cf861c2dd41796ea7a4a85558fecb781ee01ca9b33028d037b18",
+  "pins" : [
+    {
+      "identity" : "cryptoswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/krzyzanowskim/CryptoSwift.git",
+      "state" : {
+        "revision" : "f2a627b84c1ff96f21ac2fcb623ab36142dd5512",
+        "version" : "1.10.0"
+      }
+    },
+    {
+      "identity" : "fcuuid",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/fabiocaccamo/FCUUID.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "0f3ceeba27cdae9ccf36aa1d7ce3c54b422c477d"
+      }
+    },
+    {
+      "identity" : "snapkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SnapKit/SnapKit.git",
+      "state" : {
+        "revision" : "2842e6e84e82eb9a8dac0100ca90d9444b0307f4",
+        "version" : "5.7.1"
+      }
+    },
+    {
+      "identity" : "uickeychainstore",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kishikawakatsumi/UICKeyChainStore",
+      "state" : {
+        "revision" : "8220ac38124613fb709508426f75fbac6921e261",
+        "version" : "2.2.1"
+      }
+    }
+  ],
+  "version" : 3
+}

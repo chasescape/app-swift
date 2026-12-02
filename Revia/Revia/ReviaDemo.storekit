@@ -1,0 +1,37 @@
+{
+  "identifier": "656428D1-B7CF-4C55-9E07-578F2B3B0AB4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.00",
+      "familyShareable": false,
+      "internalID": "8183012345",
+      "localizations": [
+        {
+          "description": "确认并完成订单支付",
+          "displayName": "订单支付",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "Confirm and complete your payment",
+          "displayName": "Order Payment",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.revia.demo.purchase",
+      "referenceName": "Revia 订单支付",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "zh_CN",
+    "_storefront": "CHN",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
