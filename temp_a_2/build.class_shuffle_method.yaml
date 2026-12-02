@@ -1,0 +1,17 @@
+# 使用构建器
+# Read about `build.yaml` at https://pub.dev/packages/build_config
+targets:
+  $default:
+    builders:
+#      # 2 打乱顺序
+      confuse_code_builder:class_shuffle_method:
+        # Only run this builder on the specified input.
+        generate_for:
+          include:
+            - lib/**
+          exclude:
+            - lib/**.confuse.dart
+            - lib/**.g.dart
+
+
+

@@ -1,0 +1,49 @@
+# 使用构建器
+# Read about `build.yaml` at https://pub.dev/packages/build_config
+# 暂时没有找到好方式顺序调用各个builder， 使用外面shell控制方法，每一个builder定义为一个配置文件
+
+
+# 定义全局的构建器配置
+builders:
+  # 1 删除混淆
+  confuse_code_builder:clean_confuse:
+    import: "./scripts/builder/index.dart"
+    builder_factories: ["confuseCleanBuilder"]
+    build_extensions:
+      .dart:
+        - .d.dart
+    build_to: source
+
+  # 2 打乱顺序
+  confuse_code_builder:class_shuffle_method:
+    import: "./scripts/builder/index.dart"
+    builder_factories: [ "confuseClassShuffleMethodBuilder" ]
+    build_extensions:
+      .dart:
+        - .b.dart
+    build_to: source
+    auto_apply: dependents
+
+
+  # 3 增加class method
+  confuse_code_builder:class_add_method:
+    import: "./scripts/builder/index.dart"
+    builder_factories: ["confuseClassAddMethodBuilder"]
+    build_extensions:
+      .dart:
+        - .a.dart
+    build_to: source
+    auto_apply: dependents
+
+
+  confuse_code_builder:with_part:
+    import: "./scripts/builder/index.dart"
+    builder_factories: ["confuseWithPartBuilder"]
+    build_extensions:
+      .dart:
+        - .c.dart
+    build_to: source
+    auto_apply: dependents
+
+
+

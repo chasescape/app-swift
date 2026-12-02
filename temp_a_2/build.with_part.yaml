@@ -1,0 +1,16 @@
+# 使用构建器
+# Read about `build.yaml` at https://pub.dev/packages/build_config
+targets:
+  $default:
+    builders:
+      # 4 增加part method
+      confuse_code_builder:with_part:
+        # Only run this builder on the specified input.
+        generate_for:
+          include:
+            - lib/**
+          exclude:
+            - .dart_tool/**
+
+
+

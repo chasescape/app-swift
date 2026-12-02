@@ -1,0 +1,16 @@
+# 使用构建器
+# Read about `build.yaml` at https://pub.dev/packages/build_config
+targets:
+  $default:
+    builders:
+#      # 3 增加class method
+      confuse_code_builder:class_add_method:
+        # Only run this builder on the specified input.
+        generate_for:
+          include:
+            - lib/**
+          exclude:
+            - .dart_tool/**
+            - lib/**.confuse.dart
+
+

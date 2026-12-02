@@ -1,0 +1,17 @@
+[
+  {
+    "asset": "assets/temp_a_2/betwe_lace.png",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: square in-app clothing-care article photo for a smart wardrobe app. Primary request: A neatly folded ivory lace blouse with intricate delicate floral lace texture, a pale blush linen towel and a small unbranded wooden garment brush resting beside it on a cream fabric surface. Garment-care editorial still life, clearly show the lace clothing. Style: premium natural lifestyle editorial photography, authentic textile detail, soft diffused daylight, gentle shadows, sophisticated feminine wardrobe care mood. Palette: blush pink, ivory, warm cream, pale natural wood. Composition: square, subject centered with generous margins so the image remains clear when cropped into a narrow card thumbnail or a wide article cover. No text, no lettering, no logos, no watermarks, no collage, no borders, no people, no UI. Full bleed photo. Produce one image."
+  },
+  {
+    "asset": "assets/temp_a_2/betwe_dress.png",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: square in-app clothing-care article photo for a smart wardrobe app. Primary request: Two elegant lightweight dresses on wooden hangers in an airy cream wardrobe: a soft blush floral dress with tiny restrained botanical print and a pale pink flowing chiffon dress. Graceful fabric folds, neat natural styling, no people. Style: premium natural lifestyle editorial photography, authentic textile detail, soft diffused daylight, gentle shadows, sophisticated feminine wardrobe care mood. Palette: blush pink, ivory, warm cream, pale natural wood. Composition: square, subject centered with generous margins so the image remains clear when cropped into a narrow card thumbnail or a wide article cover. No text, no lettering, no logos, no watermarks, no collage, no borders, no people, no UI. Full bleed photo. Produce one image."
+  },
+  {
+    "asset": "assets/temp_a_2/betwe_closet.png",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: photorealistic-natural. Asset type: square in-app clothing-care article photo for a smart wardrobe app. Primary request: An organized open wardrobe with a wooden rail of soft pink, cream, beige and dusty rose garments on matching wooden hangers, neatly folded clothes in woven baskets below, warm cream painted interior. Beautiful realistic home organization photography. Style: premium natural lifestyle editorial photography, authentic textile detail, soft diffused daylight, gentle shadows, sophisticated feminine wardrobe care mood. Palette: blush pink, ivory, warm cream, pale natural wood. Composition: square, subject centered with generous margins so the image remains clear when cropped into a narrow card thumbnail or a wide article cover. No text, no lettering, no logos, no watermarks, no collage, no borders, no people, no UI. Full bleed photo. Produce one image."
+  }
+]

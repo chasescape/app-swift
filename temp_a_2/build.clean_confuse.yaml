@@ -1,0 +1,10 @@
+# 使用构建器
+# Read about `build.yaml` at https://pub.dev/packages/build_config
+targets:
+  $default:
+    builders:
+      # 1 删除混淆
+      confuse_code_builder:clean_confuse:
+        generate_for:
+          include:
+            - lib/**
