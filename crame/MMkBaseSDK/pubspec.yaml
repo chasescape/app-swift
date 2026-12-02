@@ -1,0 +1,45 @@
+name: MMkBaseSDK
+description: A Flutter plugin for iOS SDK integration (GDManager, BDManager)
+version: 1.0.0+1
+homepage: https://github.com/your_org/MMkBaseSDK
+
+environment:
+  sdk: ^3.8.1
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.1.2
+  crypto: ^3.0.3
+  encrypt: ^5.0.3
+  uuid: ^4.5.1
+  device_uuid: ^0.0.4
+  shared_preferences: ^2.5.3
+  flutter_easyloading: ^3.0.5
+  device_info_plus: ^11.3.0
+  package_info_plus: ^4.2.0
+  connectivity_plus: ^5.0.2
+  webview_flutter: ^4.2.3
+  get_storage: ^2.1.1
+  in_app_purchase: ^3.2.0
+  in_app_purchase_storekit: ^0.3.4
+  get: ^4.7.2
+  # permission_handler: ^11.3.1
+
+
+
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: FaircatchMeprinKarlwilhelmscheele
+

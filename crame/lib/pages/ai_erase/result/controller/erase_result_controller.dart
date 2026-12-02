@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:ttfluttersdk/util/blu_tool/process/trace_process.dart';
+import 'package:ttfluttersdk/util/image_saver.dart';
+
+class EraseResultController extends GetxController {
+  /// 原始图片路径
+  late String originalPhoto;
+
+  /// 处理后的图片路径
+  late String resultPhoto;
+
+  /// 是否正在对比（长按显示原图）
+  final isComparing = false.obs;
+
+  var applyValue = '';
+
+  @override
+  void onInit() {
+    super.onInit();
+    originalPhoto = Get.arguments?['originalPhoto'] ?? '';
+    resultPhoto = Get.arguments?['resultPhoto'] ?? '';
+    applyValue = Get.arguments?['applyValue'] ?? '';
+    debugPrint('EraseResultController: originalPhoto=$originalPhoto');
+    debugPrint('EraseResultController: resultPhoto=$resultPhoto');
+  }
+
+  /// 关闭按钮点击
+  void onCloseTap() {
+    TraceProcess.beautyAciton(7, 12, applyValue, '首页擦除');
+    // 返回到首页
+    Get.until((route) => route.isFirst);
+  }
+
+  /// 开始对比（长按）
+  void startCompare() {
+    isComparing.value = true;
+  }
+
+  /// 结束对比
+  void endCompare() {
+    isComparing.value = false;
+  }
+
+  /// 保存照片
+  Future<void> savePhoto() async {
+      TraceProcess.beautyAciton(6, 12, applyValue, '首页擦除');
+    if (resultPhoto.isEmpty) {
+      Get.snackbar('错误', '没有可保存的图片');
+      return;
+    }
+
+    await ImageSaver.saveImage(resultPhoto);
+  }
+}
+

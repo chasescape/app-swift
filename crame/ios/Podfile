@@ -1,0 +1,142 @@
+source 'https://cdn.cocoapods.org/'
+# Uncomment the next line to define a global platform for your project
+platform :ios, '15.0'
+
+# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'MeiLiCamera', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+
+def flutter_root
+  generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'Generated.xcconfig'), __FILE__)
+  unless File.exist?(generated_xcode_build_settings_path)
+    raise "#{generated_xcode_build_settings_path} must exist. If you're running pod install manually, make sure flutter pub get is executed first"
+  end
+
+  File.foreach(generated_xcode_build_settings_path) do |line|
+    matches = line.match(/FLUTTER_ROOT\=(.*)/)
+    return matches[1].strip if matches
+  end
+  raise "FLUTTER_ROOT not found in #{generated_xcode_build_settings_path}. Try deleting Generated.xcconfig, then run flutter pub get"
+end
+
+# Flutter keeps the app under build/ios, while CocoaPods builds frameworks in
+# Xcode's Pods output directory. Keep the embed phase pointed at that directory
+# after every pod install.
+post_integrate do |installer|
+  project = Xcodeproj::Project.open(File.join(__dir__, 'MeiLiCamera.xcodeproj'))
+  app_target = project.targets.find { |target| target.name == 'MeiLiCamera' }
+  embed_phase = app_target&.shell_script_build_phases&.find do |phase|
+    phase.name == '[CP] Embed Pods Frameworks'
+  end
+  if embed_phase
+    embed_phase.shell_script = 'BUILT_PRODUCTS_DIR="${PODS_CONFIGURATION_BUILD_DIR}" "${PODS_ROOT}/Target Support Files/Pods-MeiLiCamera/Pods-MeiLiCamera-frameworks.sh"'
+    project.save
+  end
+end
+
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+flutter_ios_podfile_setup
+
+target 'MeiLiCamera' do
+  use_frameworks!
+  use_modular_headers!
+
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  
+  # 在这里可以添加你自己的Pod依赖
+  # 例如：
+  # pod 'YourPodName', '~> 1.0.0'
+  # 注意：BDASignalSDK 和 CryptoSwift 已由插件 MMkBaseSDK 管理，无需在此重复添加
+  
+  pod 'TZImagePickerController'
+  pod 'SwiftyUserDefaults', '~> 5.0'
+  pod 'SwiftTheme'
+  pod 'SwiftyGif'
+
+
+  
+
+
+  target 'MeiLiCameraTests' do
+    inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      
+      # permission_handler 权限配置 - 必须在所有 target 中配置
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'PERMISSION_CAMERA=1'
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'PERMISSION_PHOTOS=1'
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] << 'PERMISSION_PHOTOS_ADD_ONLY=1'
+      
+      # 修复 MMkBaseSDK 的头文件路径问题
+      if target.name == 'MMkBaseSDK'
+        config.build_settings['HEADER_SEARCH_PATHS'] ||= ['$(inherited)']
+        config.build_settings['HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Classes'
+        config.build_settings['HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Manager'
+        config.build_settings['HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Third'
+        # 禁用非模块化头文件警告和错误
+        config.build_settings['CLANG_WARN_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULE'] = 'NO'
+        config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+        # 将 -Wnon-modular-include-in-framework-module 从错误级别降为警告
+        if config.build_settings['OTHER_CFLAGS']
+          config.build_settings['OTHER_CFLAGS'] = config.build_settings['OTHER_CFLAGS'] + ['-Wno-error=non-modular-include-in-framework-module']
+        else
+          config.build_settings['OTHER_CFLAGS'] = ['-Wno-error=non-modular-include-in-framework-module']
+        end
+      end
+    end
+  end
+  
+  # 为 MeiLiCamera target 添加插件头文件搜索路径（当 MeiLiCamera 导入模块时需要）
+  installer.pods_project.targets.each do |target|
+    if target.name == 'MeiLiCamera'
+      target.build_configurations.each do |config|
+        plugin_path = File.join(File.dirname(__FILE__), '.symlinks', 'plugins', 'MMkBaseSDK', 'ios')
+        if Dir.exist?(plugin_path)
+          config.build_settings['HEADER_SEARCH_PATHS'] ||= ['$(inherited)']
+          config.build_settings['HEADER_SEARCH_PATHS'] << "#{plugin_path}/Third"
+          config.build_settings['HEADER_SEARCH_PATHS'] << "#{plugin_path}/Manager"
+          config.build_settings['HEADER_SEARCH_PATHS'] << "#{plugin_path}/Classes"
+        end
+      end
+    end
+  end
+  
+  # 修复生成的 umbrella header 和确保头文件能被找到
+  installer.pods_project.targets.each do |target|
+    if target.name == 'MMkBaseSDK'
+      umbrella_header_path = File.join(__dir__, 'Pods', 'Target Support Files', 'MMkBaseSDK', 'MMkBaseSDK-umbrella.h')
+      if File.exist?(umbrella_header_path)
+        content = File.read(umbrella_header_path)
+        # GDManager.h 是公开的，应该包含在 umbrella header 中
+        # 移除其他私有头文件的导入
+        content = content.gsub(/#import "TempraPockethandkerchiefOxygenation\.h"\n/, '')
+        File.write(umbrella_header_path, content)
+        puts "Fixed umbrella header: #{umbrella_header_path}"
+      end
+      
+      # 确保头文件搜索路径包含源目录
+      target.build_configurations.each do |config|
+        config.build_settings['HEADER_SEARCH_PATHS'] ||= ['$(inherited)']
+        config.build_settings['HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Classes'
+        config.build_settings['HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Manager'
+        config.build_settings['HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Third'
+        config.build_settings['USER_HEADER_SEARCH_PATHS'] ||= ['$(inherited)']
+        config.build_settings['USER_HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Classes'
+        config.build_settings['USER_HEADER_SEARCH_PATHS'] << '${PODS_TARGET_SRCROOT}/Manager'
+      end
+    end
+  end
+end

@@ -1,0 +1,7 @@
+# package.py 脚本依赖包
+# 安装方法: pip3 install -r requirements.txt
+# 或者: pip install -r requirements.txt
+
+# HTTP 请求库，用于上传IPA到蒲公英和发送钉钉通知
+requests>=2.25.0
+

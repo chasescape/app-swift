@@ -1,0 +1,7 @@
+#include? "Pods/Target Support Files/Pods-MeiLiCamera/Pods-MeiLiCamera.release.xcconfig"
+#include "Generated.xcconfig"
+OTHER_LDFLAGS = $(inherited) -ObjC
+FRAMEWORK_SEARCH_PATHS = $(inherited) "${PODS_CONFIGURATION_BUILD_DIR}"
+
+// Add plugin header search paths
+HEADER_SEARCH_PATHS = $(inherited) ${PODS_ROOT}/Headers/Public/MMkBaseSDK $(SRCROOT)/.symlinks/plugins/MMkBaseSDK/ios/Third $(SRCROOT)/.symlinks/plugins/MMkBaseSDK/ios/Manager $(SRCROOT)/.symlinks/plugins/MMkBaseSDK/ios/Classes

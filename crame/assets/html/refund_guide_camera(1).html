@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>魅力相机 - 订阅售后申诉中心</title>
+    <style>
+        /* CSS 变量及设计系统 */
+        :root {
+            --color-primary: #FF5B87;        /* 魅力玫瑰粉 */
+            --color-primary-light: #FFF2F5;  /* 极轻粉背景 */
+            --color-secondary: #9F62FF;      /* 浪漫薰衣草紫 */
+            --color-accent: #FF2D55;         /* SOS 玫瑰红/高亮红 */
+            --color-bg-gradient: linear-gradient(180deg, #FFF9FA 0%, #FFF4F7 100%); /* 粉白渐变背景 */
+            --color-card-bg: #FFFFFF;
+            --color-text: #3A2C30;           /* 深梅炭黑 */
+            --color-text-muted: #7D6B70;     /* 柔粉灰 */
+            --color-green: #34C759;          /* 安全绿 */
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --polaroid-shadow: 0 8px 24px rgba(255, 91, 135, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--color-bg-gradient);
+            color: var(--color-text);
+            line-height: 1.5;
+            padding: 16px;
+            padding-bottom: env(safe-area-inset-bottom, 24px);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* App 风格头部 */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 4px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--color-text);
+            letter-spacing: -0.5px;
+        }
+
+        .secure-badge {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(255, 91, 135, 0.2);
+            color: var(--color-primary);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(255, 91, 135, 0.08);
+        }
+
+        /* 主副标题 */
+        .intro-text-section {
+            padding: 0 4px;
+        }
+
+        .main-heading {
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--color-text);
+            margin-bottom: 4px;
+        }
+
+        .sub-heading {
+            font-size: 13px;
+            color: var(--color-text-muted);
+        }
+
+
+
+        /* ------------------ 客服助理对话框 ------------------ */
+        .agent-status-panel {
+            background-color: var(--color-card-bg);
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid rgba(255, 91, 135, 0.1);
+            box-shadow: 0 4px 16px rgba(255, 91, 135, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .agent-avatar-outer {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2px;
+        }
+        
+        .agent-avatar-inner {
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-card-bg);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .agent-online-dot {
+            position: absolute;
+            bottom: 0px;
+            right: 0px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--color-green);
+            border: 2px solid var(--color-card-bg);
+            border-radius: 50%;
+        }
+
+        .agent-title-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .agent-name-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--color-text);
+        }
+
+        .agent-desc-text {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chat-bubble-container {
+            background-color: var(--color-primary-light);
+            border-radius: 12px;
+            padding: 12px;
+            border-top-left-radius: 2px;
+            font-size: 13px;
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+
+        .chat-bubble-container b {
+            color: var(--color-primary);
+        }
+
+        /* ------------------ 导航 Tab ------------------ */
+        .navigation-tabs {
+            display: flex;
+            background-color: #FFFFFF;
+            border: 1px solid rgba(255, 91, 135, 0.1);
+            border-radius: 12px;
+            padding: 4px;
+            width: 100%;
+            box-shadow: 0 2px 8px rgba(255, 91, 135, 0.04);
+        }
+
+        .tab-button-item {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            padding: 10px 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--color-text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-button-item.active {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px rgba(255, 91, 135, 0.2);
+        }
+
+        /* ------------------ 滑动视口与面板 ------------------ */
+        .slider-viewport {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 300%;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: translateX(0%);
+        }
+
+        .panel-card {
+            width: 33.3333%;
+            padding: 2px 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* VIP 客服邮箱极速通道卡片 */
+        .vip-channel-header-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            border-radius: 16px;
+            padding: 16px;
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(255, 91, 135, 0.2);
+        }
+
+        .vip-channel-header-card::after {
+            content: '✦';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            font-size: 100px;
+            color: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        .vip-card-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .vip-card-badge {
+            background-color: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            color: #FFFFFF;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 0.5px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .vip-card-trust-text {
+            font-size: 11px;
+            opacity: 0.95;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .vip-card-title {
+            font-size: 16px;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 4px;
+        }
+
+        .vip-card-sub {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        /* 复制邮箱面板 */
+        .email-copy-panel {
+            background-color: var(--color-card-bg);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 91, 135, 0.1);
+            box-shadow: 0 4px 16px rgba(255, 91, 135, 0.04);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .email-copy-label {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            font-weight: 700;
+        }
+
+        .email-copy-value {
+            font-size: 18px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .copy-email-button {
+            width: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: #FFFFFF;
+            border: none;
+            outline: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(255, 91, 135, 0.25);
+            transition: transform 0.1s ease;
+        }
+
+        .copy-email-button:active {
+            transform: scale(0.98);
+        }
+
+        /* VIP 客服须知列表 */
+        .rules-card-section {
+            background-color: var(--color-card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255, 91, 135, 0.1);
+        }
+
+        .rules-card-title {
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .rules-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rules-item {
+            font-size: 12px;
+            color: var(--color-text-muted);
+            position: relative;
+            padding-left: 14px;
+            line-height: 1.45;
+        }
+
+        .rules-item::before {
+            content: '✦';
+            position: absolute;
+            left: 0px;
+            color: var(--color-primary);
+            font-size: 12px;
+            top: 1px;
+        }
+
+        .rules-item span {
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        /* ------------------ 步骤卡片列表 ------------------ */
+        .step-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .step-action-card {
+            background-color: var(--color-card-bg);
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid rgba(255, 91, 135, 0.1);
+            box-shadow: 0 4px 12px rgba(255, 91, 135, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .step-header-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .step-indicator-dot {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .step-detail-text {
+            font-size: 13px;
+            color: var(--color-text);
+            line-height: 1.45;
+        }
+
+        .step-detail-text span {
+            font-weight: 800;
+            color: var(--color-primary);
+        }
+
+        .step-detail-text span.alert {
+            color: var(--color-accent);
+        }
+
+        .step-media-box {
+            width: 100%;
+            background-color: #FAFBFD;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .svg-screenshot {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            display: block;
+        }
+
+        /* 触控指示圈红圈动画 */
+        @keyframes ring-flash {
+            0% { stroke-opacity: 0.4; stroke-width: 1.5; transform: scale(0.95); transform-origin: center; }
+            50% { stroke-opacity: 1; stroke-width: 2.5; transform: scale(1.05); transform-origin: center; }
+            100% { stroke-opacity: 0.4; stroke-width: 1.5; transform: scale(0.95); transform-origin: center; }
+        }
+
+        .highlight-ring {
+            animation: ring-flash 1.6s ease-in-out infinite;
+        }
+
+        /* 底部信息 */
+        .page-footer-section {
+            margin-top: 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .footer-disclaimer-row {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .footer-stats-text {
+            font-size: 11px;
+            color: var(--color-text-muted);
+            opacity: 0.8;
+        }
+
+        /* Toast 气泡提示 */
+        .toast-popup-window {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(60, 40, 50, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: bottom 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .toast-popup-window.show {
+            bottom: 40px;
+        }
+
+        .toast-popup-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-primary);
+        }
+
+        /* 隐藏输入框，便于粘贴板兼容 */
+        #clipboard-fallback {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Header 头部 -->
+        <header class="app-header">
+            <div class="header-left">
+                <!-- 镜头标志 -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <h1 class="header-title">魅力相机售后中心</h1>
+            </div>
+            <div class="secure-badge">
+                <span>✦ 官方认证</span>
+            </div>
+        </header>
+
+
+
+        <!-- 客服接入面板 -->
+        <section class="agent-status-panel">
+            <div class="agent-header">
+                <div class="agent-avatar-outer">
+                    <div class="agent-avatar-inner">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="agent-online-dot"></div>
+                </div>
+                <div class="agent-title-box">
+                    <span class="agent-name-text">相机售后顾问 - 琳琳</span>
+                    <span class="agent-desc-text">
+                        <span style="display:inline-block; width:6px; height:6px; background-color:var(--color-green); border-radius:50%;"></span>
+                        状态：在线 | VIP 通道已接入
+                    </span>
+                </div>
+            </div>
+            <div class="chat-bubble-container">
+                <p id="chat-bubble-message">您好！我是您的专属顾问。<b>【极速申诉通道】</b>已连接。如需退款，建议您直接复制下方客服邮箱，并发送苹果订单截图给我们，我们将以最快速度原路加急退回您的资金。</p>
+            </div>
+        </section>
+
+        <!-- 导航 Tabs -->
+        <nav class="navigation-tabs">
+            <button class="tab-button-item active" id="tab-btn-0" onclick="changeTab(0)">极速通道</button>
+            <button class="tab-button-item" id="tab-btn-1" onclick="changeTab(1)">自助退款</button>
+            <button class="tab-button-item" id="tab-btn-2" onclick="changeTab(2)">取消订阅</button>
+        </nav>
+
+        <!-- 内容滑动面板 -->
+        <section class="slider-viewport">
+            <div class="slider-wrapper" id="panel-slider-wrapper">
+                
+                <!-- 面板 1: VIP 极速通道 -->
+                <div class="panel-card">
+                    <div class="vip-channel-header-card">
+                        <div class="vip-card-badge-row">
+                            <span class="vip-card-badge">VIP 售后专线</span>
+                            <span class="vip-card-trust-text">✦ 极速退款保障</span>
+                        </div>
+                        <h3 class="vip-card-title">魅力相机极速人工服务</h3>
+                        <p class="vip-card-sub">向客服提供订单记录，我们将由专人加急跟进处理申诉。</p>
+                    </div>
+
+                    <div class="email-copy-panel">
+                        <span class="email-copy-label">申诉专属客服邮箱</span>
+                        <span class="email-copy-value" id="email-text-value">gzyingmai@163.com</span>
+                        <button class="copy-email-button" onclick="copyCustomerEmail()">
+                            <!-- 复制 SVG -->
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            一键复制邮箱（开启通道）
+                        </button>
+                    </div>
+
+                    <div class="rules-card-section">
+                        <h4 class="rules-card-title">
+                            <!-- 信息小图标 -->
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            申诉通道须知
+                        </h4>
+                        <ul class="rules-list">
+                            <li class="rules-item">一键复制官方售后邮箱，发送申诉邮件，我们会在收到后的24小时内极速审核。</li>
+                            <li class="rules-item">来信时请在邮件正文中随附您的<span>苹果订阅账单收据截图</span>（详情可参考第二栏“自助退款”步骤2）。</li>
+                            <li class="rules-item">核实订阅状态有效后，资金将原路极速退回至您的支付账户。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 面板 2: 苹果自助退款 -->
+                <div class="panel-card">
+                    <div class="step-cards-list">
+                        <!-- Step 1 -->
+                        <div class="step-action-card">
+                            <div class="step-header-row">
+                                <span class="step-indicator-dot">1</span>
+                                <p class="step-text">打开 App Store，轻点右上角的<span>【个人头像】</span>，进入账户详情后选择<span>【购买记录】</span>。</p>
+                            </div>
+                            <div class="step-media-box">
+                                <svg viewBox="0 0 320 180" class="svg-screenshot">
+                                    <rect width="320" height="180" rx="10" fill="#F2F2F7"/>
+                                    <text x="16" y="30" fill="#000000" font-size="16" font-weight="900" font-family="system-ui">Today</text>
+                                    <text x="16" y="44" fill="#8E8E93" font-size="9" font-weight="600" font-family="system-ui">7月3日 星期五</text>
+                                    
+                                    <!-- 个人头像 -->
+                                    <g>
+                                        <circle cx="292" cy="28" r="14" fill="#E5E5EA"/>
+                                        <circle cx="292" cy="25" r="5" fill="#8E8E93"/>
+                                        <path d="M282 37 C282 32, 302 32, 302 37 Z" fill="#8E8E93"/>
+                                        <circle cx="292" cy="28" r="15" fill="none" stroke="var(--color-primary)" stroke-width="2" class="highlight-ring"/>
+                                    </g>
+                                    
+                                    <rect x="30" y="58" width="260" height="106" rx="10" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                    <text x="46" y="76" fill="#000000" font-size="11" font-weight="800" font-family="system-ui">账户</text>
+                                    <line x1="30" y1="88" x2="290" y2="88" stroke="#E5E5EA" stroke-width="0.8"/>
+                                    
+                                    <!-- 购买记录行 -->
+                                    <g>
+                                        <rect x="34" y="96" width="252" height="28" rx="6" fill="var(--color-primary-light)"/>
+                                        <text x="46" y="113" fill="#000000" font-size="10" font-weight="600" font-family="system-ui">购买记录</text>
+                                        <path d="M272 106 L276 110 L272 114" stroke="#8E8E93" stroke-width="1.5" fill="none"/>
+                                        <rect x="34" y="96" width="252" height="28" rx="6" fill="none" stroke="var(--color-primary)" stroke-width="1.8" class="highlight-ring"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-action-card">
+                            <div class="step-header-row">
+                                <span class="step-indicator-dot">2</span>
+                                <p class="step-text">找到您的<span class="alert">【魅力相机】订单</span>，轻点进入详情，下滑并点击<span>【报告问题】</span>。</p>
+                            </div>
+                            <div class="step-media-box">
+                                <svg viewBox="0 0 320 180" class="svg-screenshot">
+                                    <rect width="320" height="180" rx="10" fill="#F2F2F7"/>
+                                    <text x="160" y="24" fill="#000000" font-size="12" font-weight="900" font-family="system-ui" text-anchor="middle">订单详情</text>
+                                    
+                                    <rect x="16" y="38" width="288" height="72" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                    
+                                    <!-- 魅力相机图标 -->
+                                    <g transform="translate(28, 48) scale(0.36)">
+                                        <defs>
+                                            <linearGradient id="cam-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#FF5B87" />
+                                                <stop offset="100%" stop-color="#9F62FF" />
+                                            </linearGradient>
+                                            <linearGradient id="lens-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#2D1F33" />
+                                                <stop offset="100%" stop-color="#14141C" />
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="100" height="100" rx="22" fill="url(#cam-grad)" />
+                                        <rect width="94" height="94" x="3" y="3" rx="20" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+                                        
+                                        <!-- 星光 -->
+                                        <path d="M 15 25 Q 20 25 20 20 Q 20 25 25 25 Q 20 25 20 30 Q 20 25 15 25" fill="#FFFFFF"/>
+                                        <path d="M 75 80 Q 80 80 80 75 Q 80 80 85 80 Q 80 80 80 85 Q 80 80 75 80" fill="#FFFFFF"/>
+                                        
+                                        <!-- 镜头 -->
+                                        <circle cx="50" cy="50" r="32" fill="#D3C9D6" stroke="#FFFFFF" stroke-width="2"/>
+                                        <circle cx="50" cy="50" r="28" fill="url(#lens-inner)"/>
+                                        <circle cx="50" cy="50" r="18" fill="#0A0A0E"/>
+                                        <circle cx="44" cy="44" r="6" fill="rgba(159, 98, 255, 0.4)"/>
+                                        <circle cx="58" cy="58" r="3" fill="rgba(255, 91, 135, 0.6)"/>
+                                        <path d="M 30 30 A 26 26 0 0 1 70 30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4"/>
+                                    </g>
+                                    
+                                    <text x="76" y="60" fill="#000000" font-size="11" font-weight="800" font-family="system-ui">魅力相机 VIP 订阅</text>
+                                    <text x="76" y="73" fill="#8E8E93" font-size="8" font-family="system-ui">订单号: GPA.9234-8821-2026</text>
+                                    <text x="76" y="88" fill="#2E3632" font-size="10" font-weight="900" font-family="system-ui">订阅期内服务</text>
+                                    
+                                    <!-- 报告问题 -->
+                                    <g>
+                                        <rect x="16" y="122" width="288" height="36" rx="10" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                        <text x="160" y="144" fill="#007AFF" font-size="11" font-weight="800" font-family="system-ui" text-anchor="middle">报告问题</text>
+                                        <rect x="16" y="122" width="288" height="36" rx="10" fill="none" stroke="var(--color-primary)" stroke-width="1.8" class="highlight-ring"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-action-card">
+                            <div class="step-header-row">
+                                <span class="step-indicator-dot">3</span>
+                                <p class="step-text">在苹果官方退款页中，选择<span>【请求退款】</span>及原因<span>【我无意购买此项目】</span>后提交。</p>
+                            </div>
+                            <div class="step-media-box">
+                                <svg viewBox="0 0 320 180" class="svg-screenshot">
+                                    <rect width="320" height="180" rx="10" fill="#F2F2F7"/>
+                                    <rect width="320" height="28" fill="#FFFFFF"/>
+                                    <text x="16" y="18" fill="#000000" font-size="9" font-weight="800" font-family="system-ui">reportaproblem.apple.com</text>
+                                    <line x1="0" y1="28" x2="320" y2="28" stroke="#E5E5EA" stroke-width="0.8"/>
+                                    
+                                    <text x="16" y="46" fill="#000000" font-size="11" font-weight="800" font-family="system-ui">报告问题</text>
+                                    
+                                    <!-- 下拉1 -->
+                                    <g>
+                                        <rect x="16" y="54" width="288" height="30" rx="8" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                        <text x="26" y="72" fill="#8E8E93" font-size="10" font-family="system-ui">我想：</text>
+                                        <text x="62" y="72" fill="#000000" font-size="10" font-weight="800" font-family="system-ui">请求退款</text>
+                                        <path d="M282 68 L286 72 L290 68" stroke="#000000" stroke-width="1.2" fill="none"/>
+                                        <rect x="16" y="54" width="288" height="30" rx="8" fill="none" stroke="var(--color-primary)" stroke-width="1.8" class="highlight-ring"/>
+                                    </g>
+                                    
+                                    <!-- 下拉2 -->
+                                    <g>
+                                        <rect x="16" y="92" width="288" height="30" rx="8" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                        <text x="26" y="110" fill="#000000" font-size="10" font-family="system-ui">我无意购买此项目</text>
+                                        <path d="M282 106 L286 110 L290 106" stroke="#000000" stroke-width="1.2" fill="none"/>
+                                    </g>
+                                    
+                                    <rect x="238" y="136" width="66" height="26" rx="6" fill="#007AFF"/>
+                                    <text x="271" y="152" fill="#FFFFFF" font-size="10" font-weight="800" font-family="system-ui" text-anchor="middle">提交</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 面板 3: 取消自动订阅 -->
+                <div class="panel-card">
+                    <div class="step-cards-list">
+                        <!-- Step 1 -->
+                        <div class="step-action-card">
+                            <div class="step-header-row">
+                                <span class="step-indicator-dot">1</span>
+                                <p class="step-text">打开手机<span>【设置】</span>，轻点最上方<span>【个人 Apple ID 账户】</span>，接着轻点<span>【订阅】</span>。</p>
+                            </div>
+                            <div class="step-media-box">
+                                <svg viewBox="0 0 320 180" class="svg-screenshot">
+                                    <rect width="320" height="180" rx="10" fill="#F2F2F7"/>
+                                    <text x="160" y="22" fill="#000000" font-size="12" font-weight="900" font-family="system-ui" text-anchor="middle">设置</text>
+                                    
+                                    <!-- 个人账户 -->
+                                    <rect x="16" y="32" width="288" height="48" rx="10" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                    <circle cx="40" cy="56" r="14" fill="#E5E5EA"/>
+                                    <circle cx="40" cy="52" r="5" fill="#8E8E93"/>
+                                    <path d="M30 65 C30 60, 50 60, 50 65 Z" fill="#8E8E93"/>
+                                    <text x="64" y="52" fill="#000000" font-size="10" font-weight="800" font-family="system-ui">Apple ID 账户</text>
+                                    <text x="64" y="65" fill="#8E8E93" font-size="8" font-family="system-ui">iCloud与自动续期管理</text>
+                                    
+                                    <!-- 订阅 -->
+                                    <g>
+                                        <rect x="16" y="96" width="288" height="34" rx="9" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                        <rect x="28" y="104" width="18" height="18" rx="4.5" fill="#007AFF"/>
+                                        <rect x="32" y="108" width="10" height="10" rx="1.5" fill="none" stroke="white" stroke-width="0.8"/>
+                                        <line x1="32" y1="112" x2="42" y2="112" stroke="white" stroke-width="0.8"/>
+                                        
+                                        <text x="54" y="116" fill="#000000" font-size="10" font-weight="800" font-family="system-ui">订阅</text>
+                                        <text x="248" y="116" fill="#8E8E93" font-size="9" font-family="system-ui">1个活动中</text>
+                                        <path d="M286 111 L290 115 L286 119" stroke="#8E8E93" stroke-width="1.5" fill="none"/>
+                                        <rect x="16" y="96" width="288" height="34" rx="9" fill="none" stroke="var(--color-primary)" stroke-width="1.8" class="highlight-ring"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-action-card">
+                            <div class="step-header-row">
+                                <span class="step-indicator-dot">2</span>
+                                <p class="step-text">在订阅列表中，轻点进入<span class="alert">【魅力相机】</span>的自动续费条目。</p>
+                            </div>
+                            <div class="step-media-box">
+                                <svg viewBox="0 0 320 180" class="svg-screenshot">
+                                    <rect width="320" height="180" rx="10" fill="#F2F2F7"/>
+                                    <text x="160" y="22" fill="#000000" font-size="12" font-weight="900" font-family="system-ui" text-anchor="middle">订阅</text>
+                                    <text x="16" y="40" fill="#000000" font-size="9" font-weight="800" font-family="system-ui">活动中</text>
+                                    
+                                    <!-- 订阅栏 -->
+                                    <g>
+                                        <rect x="16" y="48" width="288" height="56" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                        
+                                        <!-- 魅力相机图标 -->
+                                        <g transform="translate(28, 58) scale(0.36)">
+                                            <rect width="100" height="100" rx="22" fill="url(#cam-grad)" />
+                                            <rect width="94" height="94" x="3" y="3" rx="20" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+                                            <path d="M 15 25 Q 20 25 20 20 Q 20 25 25 25 Q 20 25 20 30 Q 20 25 15 25" fill="#FFFFFF"/>
+                                            <path d="M 75 80 Q 80 80 80 75 Q 80 80 85 80 Q 80 80 80 85 Q 80 80 75 80" fill="#FFFFFF"/>
+                                            <circle cx="50" cy="50" r="32" fill="#D3C9D6" stroke="#FFFFFF" stroke-width="2"/>
+                                            <circle cx="50" cy="50" r="28" fill="url(#lens-inner)"/>
+                                            <circle cx="50" cy="50" r="18" fill="#0A0A0E"/>
+                                            <circle cx="44" cy="44" r="6" fill="rgba(159, 98, 255, 0.4)"/>
+                                            <circle cx="58" cy="58" r="3" fill="rgba(255, 91, 135, 0.6)"/>
+                                            <path d="M 30 30 A 26 26 0 0 1 70 30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4"/>
+                                        </g>
+                                        
+                                        <text x="76" y="74" fill="#000000" font-size="11" font-weight="800" font-family="system-ui">魅力相机</text>
+                                        <text x="76" y="88" fill="#8E8E93" font-size="8" font-family="system-ui">自动续期 ・ 会员服务</text>
+                                        <path d="M286 73 L290 77 L286 81" stroke="#8E8E93" stroke-width="1.5" fill="none"/>
+                                        <rect x="16" y="48" width="288" height="56" rx="12" fill="none" stroke="var(--color-primary)" stroke-width="1.8" class="highlight-ring"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-action-card">
+                            <div class="step-header-row">
+                                <span class="step-indicator-dot">3</span>
+                                <p class="step-text">在编辑订阅最下方，轻点红色<span>【取消订阅】</span>按钮并在二次确认弹窗中确认即可关闭续费。</p>
+                            </div>
+                            <div class="step-media-box">
+                                <svg viewBox="0 0 320 180" class="svg-screenshot">
+                                    <rect width="320" height="180" rx="10" fill="#F2F2F7"/>
+                                    <text x="160" y="22" fill="#000000" font-size="12" font-weight="900" font-family="system-ui" text-anchor="middle">编辑订阅</text>
+                                    
+                                    <rect x="16" y="36" width="288" height="60" rx="12" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                    
+                                    <!-- 魅力相机图标 -->
+                                    <g transform="translate(28, 46) scale(0.36)">
+                                        <rect width="100" height="100" rx="22" fill="url(#cam-grad)" />
+                                        <rect width="94" height="94" x="3" y="3" rx="20" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+                                        <path d="M 15 25 Q 20 25 20 20 Q 20 25 25 25 Q 20 25 20 30 Q 20 25 15 25" fill="#FFFFFF"/>
+                                        <path d="M 75 80 Q 80 80 80 75 Q 80 80 85 80 Q 80 80 80 85 Q 80 80 75 80" fill="#FFFFFF"/>
+                                        <circle cx="50" cy="50" r="32" fill="#D3C9D6" stroke="#FFFFFF" stroke-width="2"/>
+                                        <circle cx="50" cy="50" r="28" fill="url(#lens-inner)"/>
+                                        <circle cx="50" cy="50" r="18" fill="#0A0A0E"/>
+                                        <circle cx="44" cy="44" r="6" fill="rgba(159, 98, 255, 0.4)"/>
+                                        <circle cx="58" cy="58" r="3" fill="rgba(255, 91, 135, 0.6)"/>
+                                        <path d="M 30 30 A 26 26 0 0 1 70 30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="4"/>
+                                    </g>
+                                    
+                                    <text x="76" y="62" fill="#000000" font-size="11" font-weight="800" font-family="system-ui">魅力相机</text>
+                                    <text x="76" y="76" fill="#8E8E93" font-size="8" font-family="system-ui">自动续期</text>
+                                    
+                                    <!-- 取消按钮 -->
+                                    <g>
+                                        <rect x="16" y="116" width="288" height="36" rx="10" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="0.5"/>
+                                        <text x="160" y="138" fill="var(--color-accent)" font-size="11" font-weight="800" font-family="system-ui" text-anchor="middle">取消订阅</text>
+                                        <rect x="16" y="116" width="288" height="36" rx="10" fill="none" stroke="var(--color-accent)" stroke-width="1.8" class="highlight-ring"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 页面页脚 -->
+        <footer class="page-footer-section">
+            <div class="footer-disclaimer-row">
+                <span>✦ 官方认证</span>
+                <span>•</span>
+                <span>加急处理</span>
+                <span>•</span>
+                <span>隐私保护</span>
+            </div>
+            <div class="footer-stats-text">专人跟进申诉，多重保护机制保障您的资金安全</div>
+        </footer>
+
+    </div>
+
+    <!-- 复制提示框 -->
+    <div class="toast-popup-window" id="toast-message-box">
+        <span class="toast-popup-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </span>
+        <span class="toast-text">客服邮箱已复制，正在为您唤起邮件客户端...</span>
+    </div>
+
+    <!-- 剪贴板 WebView 兜底输入框 -->
+    <textarea id="clipboard-fallback" readonly></textarea>
+
+    <script>
+        // Tab 配置
+        const chatConfigs = [
+            {
+                badge: '已接入极速申诉',
+                desc: '状态：在线 | VIP 通道已接入',
+                bubble: '您好！我是您的专属顾问。<b>【极速申诉通道】</b>已连接。如需退款，建议您直接复制下方客服邮箱，并发送苹果订单截图给我们，我们将以最快速度原路加急退回您的资金。'
+            },
+            {
+                badge: '自助退款已建立',
+                desc: '状态：在线 | 苹果自助退款指引',
+                bubble: '您好！如果您想直接向苹果提交申请，<b>【自助退款】</b>手册已为您准备好。请参考下方图文流程，前往 App Store 找到“魅力相机”订单并报告问题请求退款。'
+            },
+            {
+                badge: '订阅管理服务就绪',
+                desc: '状态：在线 | 自动续期控制通道',
+                bubble: '您好！关于<b>【取消订阅】</b>指引已就绪。为避免产生后续续费，建议您参考下方指南前往系统设置中关闭该选项。'
+            }
+        ];
+
+        let activeTab = 0;
+
+        function changeTab(index) {
+            if (activeTab === index) return;
+            activeTab = index;
+
+            // 1. 切换按钮激活样式
+            const tabs = document.querySelectorAll('.tab-button-item');
+            tabs.forEach((tab, idx) => {
+                if (idx === index) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // 2. 滑动下方列表面板
+            const sliderWrapper = document.getElementById('panel-slider-wrapper');
+            sliderWrapper.style.transform = `translateX(calc(-100% / 3 * ${index}))`;
+
+            // 3. 重置客服消息
+            const bubble = document.getElementById('chat-bubble-message');
+            const descText = document.querySelector('.agent-desc-text');
+            bubble.innerHTML = chatConfigs[index].bubble;
+            descText.innerHTML = `<span style="display:inline-block; width:6px; height:6px; background-color:var(--color-green); border-radius:50%;"></span> ${chatConfigs[index].desc}`;
+        }
+
+        // ------------------ 一键复制邮箱与兼容性机制 ------------------
+        function copyCustomerEmail() {
+            const email = document.getElementById('email-text-value').innerText;
+            
+            // 传统 clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    triggerToastAlert();
+                }).catch(() => {
+                    fallbackCopyAction(email);
+                });
+            } else {
+                fallbackCopyAction(email);
+            }
+        }
+
+        // 传统 fallback 复制机制，兼容 iOS WebView 环境
+        function fallbackCopyAction(text) {
+            const fallbackInput = document.getElementById('clipboard-fallback');
+            fallbackInput.value = text;
+            fallbackInput.focus();
+            fallbackInput.select();
+            
+            // 针对 iOS 的特殊范围选中
+            fallbackInput.setSelectionRange(0, 99999);
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    triggerToastAlert();
+                } else {
+                    alert('复制失败，请长按邮箱文本进行手动复制。');
+                }
+            } catch (err) {
+                alert('复制失败，请长按邮箱文本进行手动复制。');
+            }
+            document.body.focus();
+        }
+
+        // 弹出 Toast
+        function triggerToastAlert() {
+            const toast = document.getElementById('toast-message-box');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+
+            // 自动唤醒系统邮件客户端
+            setTimeout(() => {
+                window.location.href = `mailto:gzyingmai@163.com?subject=魅力相机App订阅退款申诉`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
