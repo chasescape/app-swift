@@ -1,0 +1,20 @@
+{
+    "voiceLanguages": [
+        {
+            "id": "zh-CN",
+            "title": "普通话"
+        },
+        {
+            "id": "wuu-CN",
+            "title": "上海话"
+        },
+        {
+            "id": "zh-CN-sichuan",
+            "title": "四川话"
+        },
+        {
+            "id": "zh-HK",
+            "title": "粤语"
+        }
+    ]
+}

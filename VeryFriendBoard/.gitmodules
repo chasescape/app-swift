@@ -1,0 +1,6 @@
+[submodule "package/rime/prelude"]
+	path = package/rime/prelude
+	url = https://github.com/rime/rime-prelude.git
+[submodule "package/rime/essay"]
+	path = package/rime/essay
+	url = https://github.com/rime/rime-essay.git

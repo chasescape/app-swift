@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "subscribe_screen_reading_bg.jpg",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

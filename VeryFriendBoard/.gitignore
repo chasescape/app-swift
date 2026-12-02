@@ -1,0 +1,62 @@
+# Xcode & macOS Build & Cache Directories
+DerivedData/
+DerivedDataBuild/
+.deriveddata/
+.build/
+.build-cache/
+.build-derived/
+build/
+Index/
+
+# Xcode User Data & Temporary Files
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+*.xcworkspace/*
+!*.xcworkspace/contents.xcworkmapped
+!*.xcworkspace/xcshareddata/
+xcuserdata/
+*.xcuserdata
+*.xcscmblueprint
+*.hmap
+*.xccheckout
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+
+# CocoaPods User Files
+Pods/Pods.xcodeproj/xcuserdata/
+
+# Swift Package Manager
+.swiftpm/
+
+# Build Outputs & Archives
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSSharedFileList
+.Trashes
+._*
+.Spotlight-V100
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+*.log
+
+# Editor & IDE Files
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,90 @@
+platform :ios, '15.5'
+
+target 'VeryFriendBoard' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for VeryFriendBoard
+  # Pods for TTRouSDK   广点通可以使用最新的sdk
+  # @sdk-pod <sdk_module> — 混淆后模块名会变，需同步更新（参考 mapping.json 的 sdk_module）
+  pod 'VeryFriendlyBoardBaseSDK', :path => './LocalLib/VeryFriendlyBoardBaseSDK'
+  # UI
+  pod 'SnapKit'
+  pod 'lottie-ios', '4.5.2'
+  pod 'Alamofire'
+  pod 'HandyJSON'
+  pod 'DeviceKit'
+  pod 'SwiftDate'
+  pod 'KeychainAccess'
+  pod 'ObjectMapper'
+  pod 'Kingfisher'
+  pod 'ReachabilitySwift'
+  pod 'PhoneNumberKit'
+  pod 'DifferenceKit'
+  pod 'Swinject'
+  pod 'Cache'
+  pod 'Bugly'
+
+
+
+end
+
+target 'VeryFriendBoardKeyboard' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for VeryFriendBoardKeyboard
+
+end
+
+
+def configure_simulator_without_device_only_pods(installer)
+  installer.aggregate_targets.each do |aggregate_target|
+    %w[debug release].each do |config_name|
+      path = aggregate_target.xcconfig_path(config_name)
+      next unless File.exist?(path)
+
+      content = File.read(path)
+      device_ldflags = content[/^OTHER_LDFLAGS = (.+)$/, 1]
+      next if device_ldflags.nil?
+
+      bugly_flag = device_ldflags.include?('"Bugly"') ? '-framework "Bugly" ' : '-framework Bugly '
+      sim_ldflags = device_ldflags.gsub(bugly_flag, '')
+
+      content = content.gsub(/^OTHER_LDFLAGS = .+$/, "OTHER_LDFLAGS = #{sim_ldflags}")
+      unless content.include?('OTHER_LDFLAGS[sdk=iphoneos*]')
+        content += "\nOTHER_LDFLAGS[sdk=iphoneos*] = #{device_ldflags}\n"
+      end
+
+      framework_paths = content[/^FRAMEWORK_SEARCH_PATHS = (.+)$/, 1]
+      if framework_paths && framework_paths.include?('Bugly')
+        sim_paths = framework_paths.gsub('"${PODS_ROOT}/Bugly" ', '')
+        content = content.gsub(/^FRAMEWORK_SEARCH_PATHS = .+$/, "FRAMEWORK_SEARCH_PATHS = #{sim_paths}")
+        unless content.include?('FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]')
+          content += "FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*] = #{framework_paths}\n"
+        end
+      end
+
+      File.write(path, content)
+    end
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.build_configurations.each do |config|
+    config.build_settings['CODE_SIGN_IDENTITY'] = ''
+  end
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings["IPHONEOS_DEPLOYMENT_TARGET"] = "15.0"
+
+      if target.name == 'HandyJSON'
+        config.build_settings['SWIFT_OPTIMIZATION_LEVEL'] = '-Onone'
+        config.build_settings['GCC_OPTIMIZATION_LEVEL'] = '0'
+        config.build_settings['SWIFT_COMPILATION_MODE'] = 'wholemodule'
+      end
+    end
+  end
+
+  configure_simulator_without_device_only_pods(installer)
+end

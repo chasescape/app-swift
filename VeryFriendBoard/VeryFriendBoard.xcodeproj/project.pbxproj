@@ -1,0 +1,886 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 74;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6C7A236D30187E48003C60F5 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C7A236C30187E48003C60F5 /* StoreKit.framework */; };
+		986669DE93C3E0CAEF7AA123 /* Pods_VeryFriendBoardKeyboard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6E0329C5102B8F13808D5F1A /* Pods_VeryFriendBoardKeyboard.framework */; };
+		C00C26B72B0698E300E92F89 /* BoardKeyMainKit in Frameworks */ = {isa = PBXBuildFile; productRef = C00C26B62B0698E300E92F89 /* BoardKeyMainKit */; };
+		C00C26B82B0698E300E92F89 /* BoardNetWork in Frameworks */ = {isa = PBXBuildFile; productRef = C00C26B92B0698E300E92F89 /* BoardNetWork */; };
+		C00C26C72B069D6A00E92F89 /* boost_filesystem.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BB2B069D6900E92F89 /* boost_filesystem.xcframework */; };
+		C00C26C82B069D6A00E92F89 /* boost_filesystem.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BB2B069D6900E92F89 /* boost_filesystem.xcframework */; };
+		C00C26CA2B069D6A00E92F89 /* boost_regex.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BC2B069D6900E92F89 /* boost_regex.xcframework */; };
+		C00C26CB2B069D6A00E92F89 /* boost_regex.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BC2B069D6900E92F89 /* boost_regex.xcframework */; };
+		C00C26CD2B069D6A00E92F89 /* boost_system.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BD2B069D6900E92F89 /* boost_system.xcframework */; };
+		C00C26CE2B069D6A00E92F89 /* boost_system.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BD2B069D6900E92F89 /* boost_system.xcframework */; };
+		C00C26D02B069D6A00E92F89 /* libglog.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BE2B069D6900E92F89 /* libglog.xcframework */; };
+		C00C26D12B069D6A00E92F89 /* libglog.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BE2B069D6900E92F89 /* libglog.xcframework */; };
+		C00C26D32B069D6A00E92F89 /* libyaml-cpp.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BF2B069D6900E92F89 /* libyaml-cpp.xcframework */; };
+		C00C26D42B069D6A00E92F89 /* libyaml-cpp.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26BF2B069D6900E92F89 /* libyaml-cpp.xcframework */; };
+		C00C26D62B069D6A00E92F89 /* libleveldb.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C02B069D6A00E92F89 /* libleveldb.xcframework */; };
+		C00C26D72B069D6A00E92F89 /* libleveldb.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C02B069D6A00E92F89 /* libleveldb.xcframework */; };
+		C00C26DC2B069D6A00E92F89 /* boost_atomic.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C22B069D6A00E92F89 /* boost_atomic.xcframework */; };
+		C00C26DD2B069D6A00E92F89 /* boost_atomic.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C22B069D6A00E92F89 /* boost_atomic.xcframework */; };
+		C00C26DF2B069D6A00E92F89 /* libopencc.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C32B069D6A00E92F89 /* libopencc.xcframework */; };
+		C00C26E02B069D6A00E92F89 /* libopencc.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C32B069D6A00E92F89 /* libopencc.xcframework */; };
+		C00C26E22B069D6A00E92F89 /* boost_locale.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C42B069D6A00E92F89 /* boost_locale.xcframework */; };
+		C00C26E32B069D6A00E92F89 /* boost_locale.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C42B069D6A00E92F89 /* boost_locale.xcframework */; };
+		C00C26E52B069D6A00E92F89 /* libmarisa.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C52B069D6A00E92F89 /* libmarisa.xcframework */; };
+		C00C26E62B069D6B00E92F89 /* libmarisa.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C52B069D6A00E92F89 /* libmarisa.xcframework */; };
+		C00C26E82B069D6B00E92F89 /* librime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C62B069D6A00E92F89 /* librime.xcframework */; };
+		C00C26E92B069D6B00E92F89 /* librime.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C00C26C62B069D6A00E92F89 /* librime.xcframework */; };
+		C03EC39A2B06491E00DB741E /* VeryFriendBoardKeyboard.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C03E803C296D53650083E53A /* VeryFriendBoardKeyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C053ADC32A5D503200EA7EEE /* BoardEntryiOS in Frameworks */ = {isa = PBXBuildFile; productRef = C053ADC22A5D503200EA7EEE /* BoardEntryiOS */; };
+		C0C7EAEC29E5A236008D4EE1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0C7EAEF29E5A236008D4EE1 /* InfoPlist.strings */; };
+		C0D672B429F1E0E7002D0439 /* SharedSupport.zip in Copy Rime SharedSupport */ = {isa = PBXBuildFile; fileRef = C0D672B329F1E066002D0439 /* SharedSupport.zip */; };
+		C0D856CC2B026FF6003DB275 /* rime-ice.zip in Copy Rime SharedSupport */ = {isa = PBXBuildFile; fileRef = C0D856CA2B026FDA003DB275 /* rime-ice.zip */; };
+		DCE1A162945E642F163BC529 /* Pods_VeryFriendBoard.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8522A15EF9EF8C8D47825CD4 /* Pods_VeryFriendBoard.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C03EC39B2B06491E00DB741E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C03E801D296D4F4C0083E53A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C03E803B296D53650083E53A;
+			remoteInfo = HamsterKeyboard;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C03EC39D2B06491E00DB741E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C03EC39A2B06491E00DB741E /* VeryFriendBoardKeyboard.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C071BF712970126C00E21FBC /* Copy Rime SharedSupport */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 12;
+			files = (
+				C0D856CC2B026FF6003DB275 /* rime-ice.zip in Copy Rime SharedSupport */,
+				C0D672B429F1E0E7002D0439 /* SharedSupport.zip in Copy Rime SharedSupport */,
+			);
+			name = "Copy Rime SharedSupport";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		141BBBF64B82CECBA0F07120 /* Pods-VeryFriendBoard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VeryFriendBoard.release.xcconfig"; path = "Target Support Files/Pods-VeryFriendBoard/Pods-VeryFriendBoard.release.xcconfig"; sourceTree = "<group>"; };
+		66AB5BB87D0D27B8B84F8DFE /* Pods-VeryFriendBoardKeyboard.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VeryFriendBoardKeyboard.release.xcconfig"; path = "Target Support Files/Pods-VeryFriendBoardKeyboard/Pods-VeryFriendBoardKeyboard.release.xcconfig"; sourceTree = "<group>"; };
+		6C0782C1300E0F2C000DB8E2 /* VeryFriendBoardKeyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VeryFriendBoardKeyboard.entitlements; sourceTree = "<group>"; };
+		6C7A236C30187E48003C60F5 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
+		6E0329C5102B8F13808D5F1A /* Pods_VeryFriendBoardKeyboard.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_VeryFriendBoardKeyboard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8522A15EF9EF8C8D47825CD4 /* Pods_VeryFriendBoard.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_VeryFriendBoard.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		879527529D3F9870F0C14535 /* Pods-VeryFriendBoardKeyboard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VeryFriendBoardKeyboard.debug.xcconfig"; path = "Target Support Files/Pods-VeryFriendBoardKeyboard/Pods-VeryFriendBoardKeyboard.debug.xcconfig"; sourceTree = "<group>"; };
+		C007496A2ABAD48C00C5CD0A /* BoardNetWork */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = BoardNetWork; path = Packages/BoardNetWork; sourceTree = "<group>"; };
+		C00C26BB2B069D6900E92F89 /* boost_filesystem.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = boost_filesystem.xcframework; sourceTree = "<group>"; };
+		C00C26BC2B069D6900E92F89 /* boost_regex.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = boost_regex.xcframework; sourceTree = "<group>"; };
+		C00C26BD2B069D6900E92F89 /* boost_system.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = boost_system.xcframework; sourceTree = "<group>"; };
+		C00C26BE2B069D6900E92F89 /* libglog.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = libglog.xcframework; sourceTree = "<group>"; };
+		C00C26BF2B069D6900E92F89 /* libyaml-cpp.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = "libyaml-cpp.xcframework"; sourceTree = "<group>"; };
+		C00C26C02B069D6A00E92F89 /* libleveldb.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = libleveldb.xcframework; sourceTree = "<group>"; };
+		C00C26C12B069D6A00E92F89 /* librime-sbxlm.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = "librime-sbxlm.xcframework"; sourceTree = "<group>"; };
+		C00C26C22B069D6A00E92F89 /* boost_atomic.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = boost_atomic.xcframework; sourceTree = "<group>"; };
+		C00C26C32B069D6A00E92F89 /* libopencc.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = libopencc.xcframework; sourceTree = "<group>"; };
+		C00C26C42B069D6A00E92F89 /* boost_locale.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = boost_locale.xcframework; sourceTree = "<group>"; };
+		C00C26C52B069D6A00E92F89 /* libmarisa.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = libmarisa.xcframework; sourceTree = "<group>"; };
+		C00C26C62B069D6A00E92F89 /* librime.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = librime.xcframework; sourceTree = "<group>"; };
+		C00E006C2A1B6AFD00180F81 /* zh */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = zh; path = zh.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C03E8025296D4F4C0083E53A /* VeryFriendBoard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VeryFriendBoard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C03E803C296D53650083E53A /* VeryFriendBoardKeyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VeryFriendBoardKeyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C08387F12A55897700EA8082 /* BoardRimeKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = BoardRimeKit; path = Packages/BoardRimeKit; sourceTree = "<group>"; };
+		C08387F32A5589A400EA8082 /* BoardUIKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = BoardUIKit; path = Packages/BoardUIKit; sourceTree = "<group>"; };
+		C08387F42A5589AF00EA8082 /* BoardCoreKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = BoardCoreKit; path = Packages/BoardCoreKit; sourceTree = "<group>"; };
+		C08387F52A5589DF00EA8082 /* BoardEntryiOS */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = BoardEntryiOS; path = Packages/BoardEntryiOS; sourceTree = "<group>"; };
+		C0C642842AC561180084147F /* ci_post_clone.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = ci_post_clone.sh; sourceTree = "<group>"; };
+		C0C7EAEE29E5A236008D4EE1 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0C7EAF029E5A23A008D4EE1 /* zh-HK */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-HK"; path = "zh-HK.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0C7EAF129E5A23B008D4EE1 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		C0C7EAF229E5A23C008D4EE1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C0C8B57E2A823BBF009972C1 /* BoardKeyMainKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = BoardKeyMainKit; path = Packages/BoardKeyMainKit; sourceTree = "<group>"; };
+		C0D672B329F1E066002D0439 /* SharedSupport.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = SharedSupport.zip; sourceTree = "<group>"; };
+		C0D856CA2B026FDA003DB275 /* rime-ice.zip */ = {isa = PBXFileReference; lastKnownFileType = archive.zip; path = "rime-ice.zip"; sourceTree = "<group>"; };
+		F6C8CD4F03715028ECEC8F00 /* Pods-VeryFriendBoard.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VeryFriendBoard.debug.xcconfig"; path = "Target Support Files/Pods-VeryFriendBoard/Pods-VeryFriendBoard.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		6C078112300E08DC000DB8E2 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C03E8024296D4F4C0083E53A /* VeryFriendBoard */;
+		};
+		6C078113300E08DC000DB8E2 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets/Assets.xcassets,
+				Utiles/BoardManager/BoardManager.swift,
+			);
+			target = C03E803B296D53650083E53A /* VeryFriendBoardKeyboard */;
+		};
+		6C078120300E08E7000DB8E2 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				/Localized/InfoPlist.strings,
+				GoodsKeyboardInputViewController.swift,
+			);
+			target = C03E803B296D53650083E53A /* VeryFriendBoardKeyboard */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6C078106300E08DB000DB8E2 /* VeryFriendBoard */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (6C078112300E08DC000DB8E2 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 6C078113300E08DC000DB8E2 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = VeryFriendBoard; sourceTree = "<group>"; };
+		6C07811D300E08E6000DB8E2 /* HamsterKeyboard */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (6C078120300E08E7000DB8E2 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = HamsterKeyboard; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C03E8022296D4F4C0083E53A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00C26C72B069D6A00E92F89 /* boost_filesystem.xcframework in Frameworks */,
+				6C7A236D30187E48003C60F5 /* StoreKit.framework in Frameworks */,
+				C00C26D62B069D6A00E92F89 /* libleveldb.xcframework in Frameworks */,
+				C00C26D02B069D6A00E92F89 /* libglog.xcframework in Frameworks */,
+				C00C26D32B069D6A00E92F89 /* libyaml-cpp.xcframework in Frameworks */,
+				C00C26E52B069D6A00E92F89 /* libmarisa.xcframework in Frameworks */,
+				C00C26E22B069D6A00E92F89 /* boost_locale.xcframework in Frameworks */,
+				C053ADC32A5D503200EA7EEE /* BoardEntryiOS in Frameworks */,
+				C00C26CD2B069D6A00E92F89 /* boost_system.xcframework in Frameworks */,
+				C00C26DC2B069D6A00E92F89 /* boost_atomic.xcframework in Frameworks */,
+				C00C26E82B069D6B00E92F89 /* librime.xcframework in Frameworks */,
+				C00C26CA2B069D6A00E92F89 /* boost_regex.xcframework in Frameworks */,
+				C00C26DF2B069D6A00E92F89 /* libopencc.xcframework in Frameworks */,
+				DCE1A162945E642F163BC529 /* Pods_VeryFriendBoard.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C03E8039296D53650083E53A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00C26C82B069D6A00E92F89 /* boost_filesystem.xcframework in Frameworks */,
+				C00C26D72B069D6A00E92F89 /* libleveldb.xcframework in Frameworks */,
+				C00C26D12B069D6A00E92F89 /* libglog.xcframework in Frameworks */,
+				C00C26D42B069D6A00E92F89 /* libyaml-cpp.xcframework in Frameworks */,
+				C00C26E62B069D6B00E92F89 /* libmarisa.xcframework in Frameworks */,
+				C00C26E32B069D6A00E92F89 /* boost_locale.xcframework in Frameworks */,
+				C00C26B72B0698E300E92F89 /* BoardKeyMainKit in Frameworks */,
+				C00C26B82B0698E300E92F89 /* BoardNetWork in Frameworks */,
+				C00C26CE2B069D6A00E92F89 /* boost_system.xcframework in Frameworks */,
+				C00C26DD2B069D6A00E92F89 /* boost_atomic.xcframework in Frameworks */,
+				C00C26E92B069D6B00E92F89 /* librime.xcframework in Frameworks */,
+				C00C26CB2B069D6A00E92F89 /* boost_regex.xcframework in Frameworks */,
+				C00C26E02B069D6A00E92F89 /* libopencc.xcframework in Frameworks */,
+				986669DE93C3E0CAEF7AA123 /* Pods_VeryFriendBoardKeyboard.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6B62C1CD6FB8A37A85ED6AE6 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				F6C8CD4F03715028ECEC8F00 /* Pods-VeryFriendBoard.debug.xcconfig */,
+				141BBBF64B82CECBA0F07120 /* Pods-VeryFriendBoard.release.xcconfig */,
+				879527529D3F9870F0C14535 /* Pods-VeryFriendBoardKeyboard.debug.xcconfig */,
+				66AB5BB87D0D27B8B84F8DFE /* Pods-VeryFriendBoardKeyboard.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		C00C26BA2B069D3500E92F89 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6C7A236C30187E48003C60F5 /* StoreKit.framework */,
+				C00C26C22B069D6A00E92F89 /* boost_atomic.xcframework */,
+				C00C26BB2B069D6900E92F89 /* boost_filesystem.xcframework */,
+				C00C26C42B069D6A00E92F89 /* boost_locale.xcframework */,
+				C00C26BC2B069D6900E92F89 /* boost_regex.xcframework */,
+				C00C26BD2B069D6900E92F89 /* boost_system.xcframework */,
+				C00C26BE2B069D6900E92F89 /* libglog.xcframework */,
+				C00C26C02B069D6A00E92F89 /* libleveldb.xcframework */,
+				C00C26C52B069D6A00E92F89 /* libmarisa.xcframework */,
+				C00C26C32B069D6A00E92F89 /* libopencc.xcframework */,
+				C00C26C12B069D6A00E92F89 /* librime-sbxlm.xcframework */,
+				C00C26C62B069D6A00E92F89 /* librime.xcframework */,
+				C00C26BF2B069D6900E92F89 /* libyaml-cpp.xcframework */,
+				8522A15EF9EF8C8D47825CD4 /* Pods_VeryFriendBoard.framework */,
+				6E0329C5102B8F13808D5F1A /* Pods_VeryFriendBoardKeyboard.framework */,
+			);
+			path = Frameworks;
+			sourceTree = "<group>";
+		};
+		C03E801C296D4F4C0083E53A = {
+			isa = PBXGroup;
+			children = (
+				6C0782C1300E0F2C000DB8E2 /* VeryFriendBoardKeyboard.entitlements */,
+				C00C26BA2B069D3500E92F89 /* Frameworks */,
+				C0C642812AC55E2E0084147F /* ci_scripts */,
+				6C078106300E08DB000DB8E2 /* VeryFriendBoard */,
+				6C07811D300E08E6000DB8E2 /* HamsterKeyboard */,
+				C08387E82A55101A00EA8082 /* Packages */,
+				C071BECC2970108000E21FBC /* Resources */,
+				C03E8026296D4F4C0083E53A /* Products */,
+				6B62C1CD6FB8A37A85ED6AE6 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		C03E8026296D4F4C0083E53A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C03E8025296D4F4C0083E53A /* VeryFriendBoard.app */,
+				C03E803C296D53650083E53A /* VeryFriendBoardKeyboard.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C071BECC2970108000E21FBC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C0D671B029F16D76002D0439 /* SharedSupport */,
+				C0C7EAEF29E5A236008D4EE1 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C08387E82A55101A00EA8082 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C08387F52A5589DF00EA8082 /* BoardEntryiOS */,
+				C08387F32A5589A400EA8082 /* BoardUIKit */,
+				C08387F42A5589AF00EA8082 /* BoardCoreKit */,
+				C08387F12A55897700EA8082 /* BoardRimeKit */,
+				C0C8B57E2A823BBF009972C1 /* BoardKeyMainKit */,
+				C007496A2ABAD48C00C5CD0A /* BoardNetWork */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C0C642812AC55E2E0084147F /* ci_scripts */ = {
+			isa = PBXGroup;
+			children = (
+				C0C642842AC561180084147F /* ci_post_clone.sh */,
+			);
+			path = ci_scripts;
+			sourceTree = "<group>";
+		};
+		C0D671B029F16D76002D0439 /* SharedSupport */ = {
+			isa = PBXGroup;
+			children = (
+				C0D856CA2B026FDA003DB275 /* rime-ice.zip */,
+				C0D672B329F1E066002D0439 /* SharedSupport.zip */,
+			);
+			path = SharedSupport;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C03E8024296D4F4C0083E53A /* VeryFriendBoard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C03E8033296D4F4D0083E53A /* Build configuration list for PBXNativeTarget "VeryFriendBoard" */;
+			buildPhases = (
+				2D18C3E742D8DF4DB46926E5 /* [CP] Check Pods Manifest.lock */,
+				C03E8021296D4F4C0083E53A /* Sources */,
+				C03E8022296D4F4C0083E53A /* Frameworks */,
+				C0AC2E61299F743E00BC494C /* Resources */,
+				C071BF712970126C00E21FBC /* Copy Rime SharedSupport */,
+				C03EC39D2B06491E00DB741E /* Embed Foundation Extensions */,
+				57BCED35BAED4195F05A9713 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C03EC39C2B06491E00DB741E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6C078106300E08DB000DB8E2 /* VeryFriendBoard */,
+			);
+			name = VeryFriendBoard;
+			packageProductDependencies = (
+				C053ADC22A5D503200EA7EEE /* BoardEntryiOS */,
+			);
+			productName = VeryFriendBoard;
+			productReference = C03E8025296D4F4C0083E53A /* VeryFriendBoard.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C03E803B296D53650083E53A /* VeryFriendBoardKeyboard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C03E8044296D53650083E53A /* Build configuration list for PBXNativeTarget "VeryFriendBoardKeyboard" */;
+			buildPhases = (
+				0C736245180EF0520AC26820 /* [CP] Check Pods Manifest.lock */,
+				C03E8038296D53650083E53A /* Sources */,
+				C03E8039296D53650083E53A /* Frameworks */,
+				C03E803A296D53650083E53A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VeryFriendBoardKeyboard;
+			packageProductDependencies = (
+				C00C26B62B0698E300E92F89 /* BoardKeyMainKit */,
+				C00C26B92B0698E300E92F89 /* BoardNetWork */,
+			);
+			productName = VeryFriendBoardKeyboard;
+			productReference = C03E803C296D53650083E53A /* VeryFriendBoardKeyboard.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C03E801D296D4F4C0083E53A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					C03E8024296D4F4C0083E53A = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					C03E803B296D53650083E53A = {
+						CreatedOnToolsVersion = 14.2;
+						LastSwiftMigration = 1420;
+					};
+				};
+			};
+			buildConfigurationList = C03E8020296D4F4C0083E53A /* Build configuration list for PBXProject "VeryFriendBoard" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				"zh-HK",
+				"zh-Hant",
+				Base,
+				zh,
+			);
+			mainGroup = C03E801C296D4F4C0083E53A;
+			preferredProjectObjectVersion = 56;
+			productRefGroup = C03E8026296D4F4C0083E53A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C03E8024296D4F4C0083E53A /* VeryFriendBoard */,
+				C03E803B296D53650083E53A /* VeryFriendBoardKeyboard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C03E803A296D53650083E53A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0AC2E61299F743E00BC494C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0C7EAEC29E5A236008D4EE1 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0C736245180EF0520AC26820 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-VeryFriendBoardKeyboard-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		2D18C3E742D8DF4DB46926E5 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-VeryFriendBoard-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		57BCED35BAED4195F05A9713 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VeryFriendBoard/Pods-VeryFriendBoard-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VeryFriendBoard/Pods-VeryFriendBoard-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VeryFriendBoard/Pods-VeryFriendBoard-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C03E8021296D4F4C0083E53A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C03E8038296D53650083E53A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C03EC39C2B06491E00DB741E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C03E803B296D53650083E53A /* VeryFriendBoardKeyboard */;
+			targetProxy = C03EC39B2B06491E00DB741E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		C0C7EAEF29E5A236008D4EE1 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C0C7EAEE29E5A236008D4EE1 /* zh-Hans */,
+				C0C7EAF029E5A23A008D4EE1 /* zh-HK */,
+				C0C7EAF129E5A23B008D4EE1 /* zh-Hant */,
+				C0C7EAF229E5A23C008D4EE1 /* en */,
+				C00E006C2A1B6AFD00180F81 /* zh */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		C03E8031296D4F4D0083E53A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "$(inherited)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C03E8032296D4F4D0083E53A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "$(inherited)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C03E8034296D4F4D0083E53A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F6C8CD4F03715028ECEC8F00 /* Pods-VeryFriendBoard.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VeryFriendBoard/VeryFriendBoard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 01;
+				DEVELOPMENT_ASSET_PATHS = "\"VeryFriendBoard/Assets/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = G2SUWAW5DM;
+				ENABLE_BITCODE = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VeryFriendBoard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "好用键盘";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于联系客服时拍摄并上传照片";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要使用麦克风录制语音以进行实时语音识别。";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于保存或上传客服相关图片";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "用于联系客服时从相册选择并上传照片";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "需要使用语音识别功能将您的说话转换为文本。";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "请您放心，启用此权限不会获取您在其他网站上的任何隐私信息。该权限仅用于设备识别、保障服务安全，以及提升您的浏览体验。";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportsDocumentBrowser = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.6;
+				OTHER_LDFLAGS = "$(inherited)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.compl.test.encom;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = verenco;
+				STRIP_STYLE = "non-global";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C03E8035296D4F4D0083E53A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 141BBBF64B82CECBA0F07120 /* Pods-VeryFriendBoard.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VeryFriendBoard/VeryFriendBoard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 01;
+				DEVELOPMENT_ASSET_PATHS = "\"VeryFriendBoard/Assets/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = G2SUWAW5DM;
+				ENABLE_BITCODE = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = VeryFriendBoard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "好用键盘";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于联系客服时拍摄并上传照片";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要使用麦克风录制语音以进行实时语音识别。";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "用于保存或上传客服相关图片";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "用于联系客服时从相册选择并上传照片";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "需要使用语音识别功能将您的说话转换为文本。";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "请您放心，启用此权限不会获取您在其他网站上的任何隐私信息。该权限仅用于设备识别、保障服务安全，以及提升您的浏览体验。";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UISupportsDocumentBrowser = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.6;
+				OTHER_LDFLAGS = "$(inherited)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.compl.test.encom;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = verenco;
+				STRIP_STYLE = "non-global";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		C03E8045296D53650083E53A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 879527529D3F9870F0C14535 /* Pods-VeryFriendBoardKeyboard.debug.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = VeryFriendBoardKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = G2SUWAW5DM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HamsterKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "好用键盘";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要使用您的麦克风进行语音输入与识别";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.compl.test.encom.Board;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = verboard;
+				SKIP_INSTALL = YES;
+				STRIP_STYLE = "non-global";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C03E8046296D53650083E53A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 66AB5BB87D0D27B8B84F8DFE /* Pods-VeryFriendBoardKeyboard.release.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = VeryFriendBoardKeyboard.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = G2SUWAW5DM;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HamsterKeyboard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "好用键盘";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要使用您的麦克风进行语音输入与识别";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "";
+				PRODUCT_BUNDLE_IDENTIFIER = com.compl.test.encom.Board;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = verboard;
+				SKIP_INSTALL = YES;
+				STRIP_STYLE = "non-global";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C03E8020296D4F4C0083E53A /* Build configuration list for PBXProject "VeryFriendBoard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C03E8031296D4F4D0083E53A /* Debug */,
+				C03E8032296D4F4D0083E53A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C03E8033296D4F4D0083E53A /* Build configuration list for PBXNativeTarget "VeryFriendBoard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C03E8034296D4F4D0083E53A /* Debug */,
+				C03E8035296D4F4D0083E53A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C03E8044296D53650083E53A /* Build configuration list for PBXNativeTarget "VeryFriendBoardKeyboard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C03E8045296D53650083E53A /* Debug */,
+				C03E8046296D53650083E53A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C00C26B62B0698E300E92F89 /* BoardKeyMainKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BoardKeyMainKit;
+		};
+		C00C26B92B0698E300E92F89 /* BoardNetWork */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BoardNetWork;
+		};
+		C053ADC22A5D503200EA7EEE /* BoardEntryiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = BoardEntryiOS;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C03E801D296D4F4C0083E53A /* Project object */;
+}

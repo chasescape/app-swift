@@ -1,0 +1,13 @@
+{
+  "images": [
+    {
+      "filename": "onboarding_b_reading_title.png",
+      "idiom": "universal",
+      "scale": "3x"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
