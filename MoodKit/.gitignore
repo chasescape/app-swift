@@ -1,0 +1,28 @@
+# Xcode / build
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+ExportDevelopment.plist
+ExportDistribution.plist
+
+# Tools local secrets
+tools/config.env
+configs/config.env
+
+# macOS / Xcode user
+.DS_Store
+xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+
+# SwiftPM
+.swiftpm/
+Package.resolved
+
+# Archives / uploads
+flutter_symbols/
+*.log
