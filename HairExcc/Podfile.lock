@@ -1,0 +1,24 @@
+PODS:
+  - BDASignalSDK (1.0.6)
+  - HaiCCBbaseSDK (1.0):
+    - BDASignalSDK
+
+DEPENDENCIES:
+  - BDASignalSDK (= 1.0.6)
+  - HaiCCBbaseSDK (from `./LocalLib/HaiCCBbaseSDK`)
+
+SPEC REPOS:
+  trunk:
+    - BDASignalSDK
+
+EXTERNAL SOURCES:
+  HaiCCBbaseSDK:
+    :path: "./LocalLib/HaiCCBbaseSDK"
+
+SPEC CHECKSUMS:
+  BDASignalSDK: 8bb707e922e9fef1718e66ba3c36d9975d665e09
+  HaiCCBbaseSDK: 7e90f6d83af5199e0e50ba90e468ec6c73168f2b
+
+PODFILE CHECKSUM: 10fdd98e3a3dba81aa4f7687f7702a98c60ae148
+
+COCOAPODS: 1.17.0
