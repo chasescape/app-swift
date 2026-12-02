@@ -1,0 +1,8 @@
+.DS_Store
+DerivedData/
+Pods/
+.pnpm-store/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
