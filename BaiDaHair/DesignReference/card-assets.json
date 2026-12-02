@@ -1,0 +1,36 @@
+{
+  "fileKey": "4OemxbsFcC9FkrgC70COVl",
+  "assets": {
+    "comparisonTitle": {
+      "node": "48:33034",
+      "scale": 3
+    },
+    "analysisDecoration": {
+      "source": "用户下载的 背景.png",
+      "scale": 3
+    },
+    "cardPositionTitle": {
+      "node": "52:34511",
+      "scale": 3
+    },
+    "cardNotesTitle": {
+      "node": "54:34628",
+      "scale": 3
+    },
+    "cardPreferencesTitle": {
+      "node": "54:34773",
+      "scale": 3
+    },
+    "cardGradientBase": {
+      "node": "52:34467",
+      "scale": 3,
+      "capInsets": "top 120, bottom 24; stretch white middle only"
+    }
+  },
+  "screens": {
+    "card": "52:34190",
+    "preferences": "54:34825",
+    "annotationEditor": "54:35848"
+  },
+  "note": "Figma MCP额度用尽；通过已登录的浏览器检查并使用Figma原生导出。"
+}
