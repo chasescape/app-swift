@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>三维山水高清地图 · 退款指引</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --p:#1D4ED8;--p2:#3B82F6;--p3:#93C5FD;
+  --bg:#EFF6FF;--card:#fff;--border:#BFDBFE;
+  --txt:#0F1B2D;--sub:#4B6A8E;--badge:#DBEAFE
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:40px}
+
+/* ── 头部（山水渐变）── */
+.header{background:linear-gradient(165deg,#0C1B3A 0%,#1D4ED8 55%,#3B82F6 100%);padding:50px 24px 32px;position:relative;overflow:hidden}
+/* 山形装饰层 */
+.mountain-bg{position:absolute;bottom:0;left:0;right:0;height:60%;pointer-events:none}
+.mountain-bg svg{width:100%;height:100%}
+.h-glow{position:absolute;top:-40px;right:-30px;width:180px;height:180px;background:radial-gradient(circle,rgba(147,197,253,.18) 0%,transparent 70%);pointer-events:none}
+.app-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:20px;padding:4px 12px;margin-bottom:12px;position:relative;z-index:1}
+.app-tag span{font-size:12px;color:rgba(255,255,255,.92);font-weight:600}
+.header h1{font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;position:relative;z-index:1}
+.header p{font-size:13px;color:rgba(255,255,255,.62);position:relative;z-index:1}
+
+/* ── 大分区切换（整块点击区域）── */
+.zone-switcher{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.zone-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:13px 8px 10px;cursor:pointer;border:none;background:transparent;transition:all .25s;position:relative}
+.zone-btn::after{content:'';position:absolute;bottom:0;left:12%;right:12%;height:3px;background:transparent;border-radius:3px 3px 0 0;transition:background .25s}
+.zone-btn.active::after{background:linear-gradient(to right,var(--p),var(--p2))}
+.zone-ico{font-size:20px;transition:transform .25s}
+.zone-btn.active .zone-ico{transform:scale(1.15)}
+.zone-text{font-size:12px;font-weight:700;color:var(--sub);transition:color .25s}
+.zone-btn.active .zone-text{color:var(--p)}
+.zone-divider{width:1px;background:var(--border);align-self:stretch;margin:10px 0}
+
+/* ── 内容 ── */
+.content{padding:22px 16px}
+.panel{display:none;animation:rise .32s ease}
+.panel.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── 地图层次式步骤（缩进层叠感）── */
+.sec-head{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--sub);margin-bottom:18px;display:flex;align-items:center;gap:7px}
+.sec-head::before{content:'';width:3px;height:13px;background:linear-gradient(to bottom,var(--p),var(--p2));border-radius:2px}
+
+.layer-steps{display:flex;flex-direction:column;gap:0}
+.layer-row{display:grid;grid-template-columns:44px 1fr;align-items:stretch;gap:0}
+.layer-left{display:flex;flex-direction:column;align-items:center;padding-top:0}
+.layer-badge{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(29,78,216,.28);flex-shrink:0;z-index:1}
+.layer-pipe{flex:1;width:2px;background:var(--border);margin:3px auto 0;border-radius:2px}
+.layer-row:last-child .layer-pipe{display:none}
+.layer-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:13px 14px;margin-left:8px;margin-bottom:10px}
+.layer-card h3{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.layer-card p{font-size:12.5px;color:var(--sub);line-height:1.55}
+.layer-tag{display:inline-block;background:var(--badge);color:var(--p);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;margin-top:5px}
+
+/* ── 提示框 ── */
+.tip{background:rgba(29,78,216,.06);border:1px solid rgba(29,78,216,.18);border-radius:13px;padding:13px;margin-top:6px}
+.tip p{font-size:12px;color:var(--sub);line-height:1.65}
+.tip strong{color:var(--p)}
+
+/* ── 退款方式（双列等宽卡，底部展示详情）── */
+.method-label{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:12px}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mcard{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:16px 12px;cursor:pointer;transition:all .25s;text-align:center}
+.mcard.sel{border-color:var(--p);background:linear-gradient(135deg,rgba(29,78,216,.05),rgba(59,130,246,.02));box-shadow:0 0 0 3px rgba(29,78,216,.1)}
+.mcard-ico{font-size:30px;margin-bottom:7px}
+.mcard-name{font-size:13px;font-weight:800;color:var(--txt);margin-bottom:3px;line-height:1.3}
+.rec-tag{display:inline-block;background:var(--p);color:#fff;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:20px;margin-left:4px;vertical-align:middle}
+.mcard-sub{font-size:11px;color:var(--sub)}
+
+.method-detail{background:var(--badge);border:1px solid var(--border);border-radius:15px;padding:16px;animation:detailPop .25s ease}
+@keyframes detailPop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.detail-body{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:12px}
+.detail-body strong{color:var(--txt)}
+.detail-link{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;color:var(--p);text-decoration:none;word-break:break-all}
+.detail-link:active{opacity:.75}
+
+/* ── Footer ── */
+.footer{text-align:center;padding:24px 20px 10px;font-size:11px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="h-glow"></div>
+  <!-- 山形 SVG 装饰 -->
+  <div class="mountain-bg">
+    <svg viewBox="0 0 375 80" preserveAspectRatio="none" fill="none">
+      <path d="M0 80 L60 30 L110 55 L180 10 L250 45 L310 20 L375 50 L375 80 Z" fill="rgba(255,255,255,.04)"/>
+      <path d="M0 80 L40 50 L90 65 L150 25 L220 55 L290 30 L340 48 L375 35 L375 80 Z" fill="rgba(255,255,255,.06)"/>
+    </svg>
+  </div>
+  <div class="app-tag"><span>🗺️ 三维山水高清地图</span></div>
+  <h1>退款指引</h1>
+  <p>取消订阅 · 申请退款 操作说明</p>
+</div>
+
+<!-- 区块切换导航 -->
+<div class="zone-switcher">
+  <button class="zone-btn active" onclick="switchZone(0)">
+    <span class="zone-ico">🚫</span>
+    <span class="zone-text">取消订阅</span>
+  </button>
+  <div class="zone-divider"></div>
+  <button class="zone-btn" onclick="switchZone(1)">
+    <span class="zone-ico">💰</span>
+    <span class="zone-text">申请退款</span>
+  </button>
+</div>
+
+<div class="content">
+
+  <!-- 取消订阅 -->
+  <div class="panel active" id="z0">
+    <div class="sec-head">取消自动续费步骤</div>
+    <div class="layer-steps">
+
+      <div class="layer-row">
+        <div class="layer-left">
+          <div class="layer-badge">1</div>
+          <div class="layer-pipe"></div>
+        </div>
+        <div class="layer-card">
+          <h3>打开【设置】App</h3>
+          <p>在 iPhone 主屏幕找到并打开灰色齿轮图标的系统「设置」应用</p>
+          <span class="layer-tag">⚙️ Settings</span>
+        </div>
+      </div>
+
+      <div class="layer-row">
+        <div class="layer-left">
+          <div class="layer-badge">2</div>
+          <div class="layer-pipe"></div>
+        </div>
+        <div class="layer-card">
+          <h3>点击 Apple ID 头像</h3>
+          <p>进入设置后，点击最顶部显示您姓名 / 头像的账户入口</p>
+          <span class="layer-tag">👤 Apple ID</span>
+        </div>
+      </div>
+
+      <div class="layer-row">
+        <div class="layer-left">
+          <div class="layer-badge">3</div>
+          <div class="layer-pipe"></div>
+        </div>
+        <div class="layer-card">
+          <h3>选择【订阅】</h3>
+          <p>在 Apple ID 账户页找到并点击「订阅」，查看全部订阅记录</p>
+          <span class="layer-tag">📋 订阅</span>
+        </div>
+      </div>
+
+      <div class="layer-row">
+        <div class="layer-left">
+          <div class="layer-badge">4</div>
+          <div class="layer-pipe"></div>
+        </div>
+        <div class="layer-card">
+          <h3>找到本应用</h3>
+          <p>在订阅列表中找到「三维山水高清地图」并点击进入管理页</p>
+        </div>
+      </div>
+
+      <div class="layer-row">
+        <div class="layer-left">
+          <div class="layer-badge">5</div>
+          <div class="layer-pipe"></div>
+        </div>
+        <div class="layer-card">
+          <h3>确认取消订阅</h3>
+          <p>滚动到底部，点击红色【取消订阅】按钮，在弹窗中确认即可停止续费</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tip">
+      <p>⏰ 取消后当前订阅期结束前仍可正常使用地图全部功能，到期后不再自动扣费。<strong>已付费不会自动退款</strong>，如需退款请切换至「申请退款」。</p>
+    </div>
+  </div>
+
+  <!-- 申请退款 -->
+  <div class="panel" id="z1">
+    <div class="method-label">选择退款渠道查看详情：</div>
+    <div class="method-grid">
+      <div class="mcard sel" id="mc0" onclick="selMethod(0)">
+        <div class="mcard-ico">🍎</div>
+        <div class="mcard-name">苹果官方<span class="rec-tag">推荐</span></div>
+        <div class="mcard-sub">Apple 报告问题页</div>
+      </div>
+      <div class="mcard" id="mc1" onclick="selMethod(1)">
+        <div class="mcard-ico">✉️</div>
+        <div class="mcard-name">联系开发者</div>
+        <div class="mcard-sub">邮件 1–3 工作日</div>
+      </div>
+    </div>
+
+    <div class="method-detail" id="d0">
+      <div class="detail-body">使用 <strong>Apple ID</strong> 登录苹果官方退款页，找到「三维山水高清地图」的订单，选择退款原因后提交申请。通常 <strong>3–5 个工作日</strong>处理完毕，退款金额原路返回至付款账户。</div>
+      <a class="detail-link" href="https://reportaproblem.apple.com" target="_blank">🔗 reportaproblem.apple.com</a>
+    </div>
+
+    <div class="method-detail" id="d1" style="display:none">
+      <div class="detail-body">发送邮件请注明您的 <strong>Apple ID 账号</strong>（邮箱地址）、购买时间及退款原因，我们将在 <strong>1–3 个工作日</strong>内回复处理。</div>
+      <a class="detail-link" href="mailto:gzyingmai@163.com">✉️ gzyingmai@163.com</a>
+    </div>
+
+    <div class="tip" style="margin-top:14px">
+      <p>💡 建议优先通过<strong>苹果官方渠道</strong>申请，处理速度更快，成功率更高。</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">三维山水高清地图 · 客服邮箱：gzyingmai@163.com</div>
+
+<script>
+function switchZone(idx){
+  document.querySelectorAll('.zone-btn').forEach(function(el,i){el.classList.toggle('active',i===idx);});
+  document.querySelectorAll('.panel').forEach(function(el,i){el.classList.toggle('active',i===idx);});
+}
+function selMethod(idx){
+  document.querySelectorAll('.mcard').forEach(function(el,i){el.classList.toggle('sel',i===idx);});
+  document.getElementById('d0').style.display=idx===0?'block':'none';
+  document.getElementById('d1').style.display=idx===1?'block':'none';
+}
+</script>
+</body>
+</html>
